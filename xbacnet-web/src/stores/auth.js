@@ -26,14 +26,11 @@ export const useAuthStore = defineStore('auth', () => {
       if (response.success) {
         user.value = response.user
         isAuthenticated.value = true
+        localStorage.setItem('user', JSON.stringify(response.user))
 
-        // Store token if provided
         if (response.token) {
           token.value = response.token
           localStorage.setItem('token', response.token)
-        } else {
-          // If no token provided, store user data to maintain session
-          localStorage.setItem('user', JSON.stringify(response.user))
         }
 
         return { success: true, user: response.user }
@@ -62,6 +59,7 @@ export const useAuthStore = defineStore('auth', () => {
       token.value = null
       isAuthenticated.value = false
       localStorage.removeItem('token')
+      localStorage.removeItem('user')
     }
   }
 
@@ -83,24 +81,22 @@ export const useAuthStore = defineStore('auth', () => {
     const storedToken = localStorage.getItem('token')
     const storedUser = localStorage.getItem('user')
 
-    if (storedToken) {
-      token.value = storedToken
-      // You might want to validate the token here
-      // For now, we'll assume it's valid
-      isAuthenticated.value = true
-    } else if (storedUser) {
-      // If no token but user data exists, restore user session
+    if (storedUser) {
       try {
         user.value = JSON.parse(storedUser)
-        isAuthenticated.value = true
       } catch (error) {
         console.error('Error parsing stored user data:', error)
         localStorage.removeItem('user')
-        isAuthenticated.value = false
         user.value = null
       }
+    }
+
+    if (storedToken) {
+      token.value = storedToken
+      isAuthenticated.value = true
+    } else if (user.value) {
+      isAuthenticated.value = true
     } else {
-      // Ensure clean state if no token or user data
       isAuthenticated.value = false
       user.value = null
     }

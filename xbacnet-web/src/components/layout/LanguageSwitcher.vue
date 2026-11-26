@@ -72,6 +72,12 @@ function handleLanguageChange(langCode) {
   }
 }
 
+@media (max-width: 768px) {
+  .language-text {
+    display: none;
+  }
+}
+
 :deep(.el-dropdown-menu__item) {
   display: flex;
   align-items: center;

@@ -50,19 +50,20 @@ const i18n = createI18n({
 export default i18n
 
 // Available languages configuration
+// 语言列表使用各自国家的原生文字，不进行翻译
 export const availableLanguages = [
-  { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸' },
-  { code: 'zh-CN', name: 'Chinese (Simplified)', nativeName: '简体中文', flag: '🇨🇳' },
-  { code: 'zh-TW', name: 'Chinese (Traditional)', nativeName: '繁體中文', flag: '🇹🇼' },
-  { code: 'de', name: 'German', nativeName: 'Deutsch', flag: '🇩🇪' },
-  { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
-  { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
-  { code: 'pt', name: 'Portuguese', nativeName: 'Português', flag: '🇵🇹' },
-  { code: 'ru', name: 'Russian', nativeName: 'Русский', flag: '🇷🇺' },
-  { code: 'tr', name: 'Turkish', nativeName: 'Türkçe', flag: '🇹🇷' },
-  { code: 'th', name: 'Thai', nativeName: 'ไทย', flag: '🇹🇭' },
-  { code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia', flag: '🇮🇩' },
-  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', flag: '🇮🇳' },
-  { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦' },
-  { code: 'ms', name: 'Malay', nativeName: 'Bahasa Melayu', flag: '🇲🇾' }
+  { code: 'en', nativeName: 'English', flag: '🇺🇸' },
+  { code: 'zh-CN', nativeName: '简体中文', flag: '🇨🇳' },
+  { code: 'zh-TW', nativeName: '繁體中文', flag: '🇹🇼' },
+  { code: 'de', nativeName: 'Deutsch', flag: '🇩🇪' },
+  { code: 'fr', nativeName: 'Français', flag: '🇫🇷' },
+  { code: 'es', nativeName: 'Español', flag: '🇪🇸' },
+  { code: 'pt', nativeName: 'Português', flag: '🇵🇹' },
+  { code: 'ru', nativeName: 'Русский', flag: '🇷🇺' },
+  { code: 'tr', nativeName: 'Türkçe', flag: '🇹🇷' },
+  { code: 'th', nativeName: 'ไทย', flag: '🇹🇭' },
+  { code: 'id', nativeName: 'Bahasa Indonesia', flag: '🇮🇩' },
+  { code: 'hi', nativeName: 'हिन्दी', flag: '🇮🇳' },
+  { code: 'ar', nativeName: 'العربية', flag: '🇸🇦' },
+  { code: 'ms', nativeName: 'Bahasa Melayu', flag: '🇲🇾' }
 ]

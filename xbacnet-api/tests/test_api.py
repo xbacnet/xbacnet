@@ -62,7 +62,7 @@ class TestXBACnetAPI:
         """Test CRUD operations for analog input objects."""
         # Test data
         test_data = {
-            "object_identifier": 10001,
+            "object_identifier": 110001,
             "object_name": "Test_Analog_Input",
             "present_value": 25.5,
             "description": "Test analog input",
@@ -109,7 +109,7 @@ class TestXBACnetAPI:
         """Test CRUD operations for binary input objects."""
         # Test data
         test_data = {
-            "object_identifier": 40001,
+            "object_identifier": 140001,
             "object_name": "Test_Binary_Input",
             "present_value": "active",
             "description": "Test binary input",
@@ -151,7 +151,7 @@ class TestXBACnetAPI:
         """Test CRUD operations for multi-state input objects."""
         # Test data
         test_data = {
-            "object_identifier": 70001,
+            "object_identifier": 170001,
             "object_name": "Test_Multi_State_Input",
             "present_value": 1,
             "description": "Test multi-state input",
@@ -223,7 +223,7 @@ class TestXBACnetAPI:
             body=json.dumps(invalid_data),
             headers={'Content-Type': 'application/json'}
         )
-        assert result.status_code == 500  # Validation error
+        assert result.status_code == 400
 
     def test_not_found(self, client):
         """Test 404 responses for non-existent objects."""

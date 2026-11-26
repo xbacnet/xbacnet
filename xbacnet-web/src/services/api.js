@@ -5,6 +5,7 @@
 
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
+import i18n from '@/i18n'
 
 // Create axios instance
 const api = axios.create({
@@ -43,11 +44,11 @@ api.interceptors.response.use(
       localStorage.removeItem('token')
       window.location.href = '/login'
     } else if (error.response?.status >= 500) {
-      ElMessage.error('Server error. Please try again later.')
+      ElMessage.error(i18n.global.t('messages.serverError'))
     } else if (error.response?.data?.error) {
       ElMessage.error(error.response.data.error)
     } else {
-      ElMessage.error('Network error. Please check your connection.')
+      ElMessage.error(i18n.global.t('messages.networkError'))
     }
     
     return Promise.reject(error)

@@ -1,4 +1,4 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
 <h4 align="center">Xuất bản bất kỳ dữ liệu nào dưới dạng BACnet</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
@@ -99,13 +99,13 @@ xBACnet hiện bao gồm giao diện quản lý web hiện đại để dễ dà
 
 ### Tính năng
 
-#### 🔐 Xác thực Người dùng
+#### Xác thực Người dùng
 - Hệ thống đăng nhập bảo mật với kiểm soát truy cập dựa trên vai trò
 - Thông tin đăng nhập mặc định: `administrator` / `!BACnetPro1`
 
 ![Trang Đăng nhập](images/login.png)
 
-#### 📊 Bảng Điều khiển
+#### Bảng Điều khiển
 - Tổng quan hệ thống với thống kê thời gian thực
 - Biểu đồ tương tác hiển thị phân phối đối tượng
 - Giám sát trạng thái hệ thống
@@ -113,7 +113,7 @@ xBACnet hiện bao gồm giao diện quản lý web hiện đại để dễ dà
 
 ![Bảng Điều khiển](images/dashboard.png)
 
-#### 🏗️ Quản Lý Đối tượng BACnet
+#### Quản Lý Đối tượng BACnet
 Thao tác CRUD đầy đủ cho tất cả các loại đối tượng BACnet:
 
 **Đối tượng Analog**
@@ -178,3 +178,12 @@ Thao tác CRUD đầy đủ cho tất cả các loại đối tượng BACnet:
 ## Nhóm WeChat
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+
+## 🔖 Đề xuất
+
+- 👉 [MyEMS](https://github.com/myems/myems) là hệ thống quản lý năng lượng mã nguồn mở hàng đầu trong ngành. Hệ thống tuân theo ISO 50001 (GB/T 23331-2020) và được xây dựng cho tòa nhà, nhà máy, trung tâm thương mại, bệnh viện, khuôn viên và trung tâm năng lượng-carbon. Hệ thống thu thập, phân tích và báo cáo điện, nước, khí, lạnh, nhiệt và phát thải carbon. Bản cộng đồng cam kết duy trì mã nguồn mở. MyEMS cũng có thể thu thập dữ liệu năng lượng từ các thiết bị BACnet mà bạn xem tại đây.
+
+[Website myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: Trình duyệt mạng BACnet/IP viết bằng TypeScript. Ngăn xếp giao thức được triển khai hoàn toàn theo tiêu chuẩn ASHRAE 135 cho thiết bị tự động hóa tòa nhà, hỗ trợ các công việc vận hành hàng ngày như khám phá, đọc, ghi, giám sát, sự kiện, lịch biểu cùng sao lưu và khôi phục. [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

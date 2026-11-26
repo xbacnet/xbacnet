@@ -11,10 +11,11 @@ Date: 2024
 
 import falcon
 import json
+import jsonschema
 import logging
 from datetime import datetime
 from typing import Dict, Any
-from models import MODELS
+from models import MODELS, DuplicateIdentifier
 from config import PAGINATION_CONFIG
 
 # Configure logger
@@ -36,6 +37,22 @@ class BaseResource:
         """
         self.model = MODELS[model_name]
         self.model_name = model_name
+
+    def _write_error(self, resp: falcon.Response, exc: Exception, action: str):
+        """Map validation and conflict errors to 4xx. Everything else stays 500."""
+        if isinstance(exc, json.JSONDecodeError):
+            resp.status = falcon.HTTP_400
+            resp.media = {'error': 'Invalid JSON in request body'}
+        elif isinstance(exc, jsonschema.ValidationError):
+            resp.status = falcon.HTTP_400
+            resp.media = {'error': exc.message}
+        elif isinstance(exc, DuplicateIdentifier):
+            resp.status = falcon.HTTP_409
+            resp.media = {'error': str(exc)}
+        else:
+            logger.error(f"Error in {action} {self.model_name}: {exc}")
+            resp.status = falcon.HTTP_500
+            resp.media = {'error': 'Internal server error'}
 
     def on_get(self, req: falcon.Request, resp: falcon.Response, object_id: int = None):
         """
@@ -96,13 +113,8 @@ class BaseResource:
             resp.media = result
             resp.status = falcon.HTTP_201
 
-        except json.JSONDecodeError:
-            resp.status = falcon.HTTP_400
-            resp.media = {'error': 'Invalid JSON in request body'}
         except Exception as e:
-            logger.error(f"Error in POST {self.model_name}: {e}")
-            resp.status = falcon.HTTP_500
-            resp.media = {'error': 'Internal server error'}
+            self._write_error(resp, e, 'POST')
 
     def on_put(self, req: falcon.Request, resp: falcon.Response, object_id: int):
         """
@@ -129,13 +141,8 @@ class BaseResource:
                 resp.status = falcon.HTTP_404
                 resp.media = {'error': f'{self.model_name} with ID {object_id} not found'}
 
-        except json.JSONDecodeError:
-            resp.status = falcon.HTTP_400
-            resp.media = {'error': 'Invalid JSON in request body'}
         except Exception as e:
-            logger.error(f"Error in PUT {self.model_name}: {e}")
-            resp.status = falcon.HTTP_500
-            resp.media = {'error': 'Internal server error'}
+            self._write_error(resp, e, 'PUT')
 
     def on_delete(self, req: falcon.Request, resp: falcon.Response, object_id: int):
         """
@@ -375,6 +382,9 @@ class UserResource:
         except json.JSONDecodeError:
             resp.status = falcon.HTTP_400
             resp.media = {'error': 'Invalid JSON in request body'}
+        except jsonschema.ValidationError as e:
+            resp.status = falcon.HTTP_400
+            resp.media = {'error': e.message}
         except Exception as e:
             logger.error(f"Error in POST users: {e}")
             resp.status = falcon.HTTP_500
@@ -408,6 +418,9 @@ class UserResource:
         except json.JSONDecodeError:
             resp.status = falcon.HTTP_400
             resp.media = {'error': 'Invalid JSON in request body'}
+        except jsonschema.ValidationError as e:
+            resp.status = falcon.HTTP_400
+            resp.media = {'error': e.message}
         except Exception as e:
             logger.error(f"Error in PUT users: {e}")
             resp.status = falcon.HTTP_500
@@ -467,11 +480,22 @@ class LoginResource:
             user = self.model.authenticate(validated_data['name'], validated_data['password'])
 
             if user:
+                token = self.model.create_session(user['uuid'])
                 resp.media = {
                     'success': True,
                     'user': user,
+                    'token': token,
                     'message': 'Login successful'
                 }
+                resp.set_cookie(
+                    'xbacnet_token',
+                    token,
+                    max_age=12 * 3600,
+                    path='/',
+                    secure=False,
+                    http_only=True,
+                    same_site='Lax'
+                )
                 resp.status = falcon.HTTP_200
             else:
                 resp.status = falcon.HTTP_401
@@ -483,6 +507,9 @@ class LoginResource:
         except json.JSONDecodeError:
             resp.status = falcon.HTTP_400
             resp.media = {'error': 'Invalid JSON in request body'}
+        except jsonschema.ValidationError as e:
+            resp.status = falcon.HTTP_400
+            resp.media = {'error': e.message}
         except Exception as e:
             logger.error(f"Error in POST login: {e}")
             resp.status = falcon.HTTP_500

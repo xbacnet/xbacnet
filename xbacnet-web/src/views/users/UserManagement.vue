@@ -2,19 +2,19 @@
   <div class="user-management">
     <!-- Page Header -->
     <div class="page-header">
-      <h1>User Management</h1>
-      <p>Manage system users and permissions</p>
+      <h1>{{ $t('navigation.users') }}</h1>
+      <p>{{ $t('users.subtitle') }}</p>
     </div>
     
     <!-- Action Buttons -->
     <div class="action-buttons">
       <el-button type="primary" @click="showCreateDialog">
         <el-icon><Plus /></el-icon>
-        Create User
+        {{ $t('users.add') }}
       </el-button>
       <el-button @click="loadData">
         <el-icon><Refresh /></el-icon>
-        Refresh
+        {{ $t('common.refresh') }}
       </el-button>
     </div>
     
@@ -34,7 +34,7 @@
         <el-table-column prop="is_admin" :label="$t('users.admin')" width="100">
           <template #default="{ row }">
             <el-tag :type="row.is_admin ? 'danger' : 'success'">
-              {{ row.is_admin ? 'Yes' : 'No' }}
+              {{ row.is_admin ? $t('common.yes') : $t('common.no') }}
             </el-tag>
           </template>
         </el-table-column>
@@ -43,11 +43,11 @@
           <template #default="{ row }">
             <el-button size="small" @click="editUser(row)">
               <el-icon><Edit /></el-icon>
-              Edit
+              {{ $t('common.edit') }}
             </el-button>
             <el-button size="small" type="danger" @click="deleteUser(row)">
               <el-icon><Delete /></el-icon>
-              Delete
+              {{ $t('common.delete') }}
             </el-button>
           </template>
         </el-table-column>

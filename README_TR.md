@@ -1,4 +1,4 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
 <h4 align="center">Herhangi bir veriyi BACnet olarak yayınla</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
@@ -99,13 +99,13 @@ xBACnet artık BACnet nesnelerinin kolay yapılandırması ve izlenmesi için mo
 
 ### Özellikler
 
-#### 🔐 Kullanıcı Kimlik Doğrulama
+#### Kullanıcı Kimlik Doğrulama
 - Rol tabanlı erişim kontrolü ile güvenli giriş sistemi
 - Varsayılan kimlik bilgileri: `administrator` / `!BACnetPro1`
 
 ![Giriş Sayfası](images/login.png)
 
-#### 📊 Kontrol Paneli
+#### Kontrol Paneli
 - Gerçek zamanlı istatistiklerle sistem genel bakışı
 - Nesne dağılımını gösteren etkileşimli grafikler
 - Sistem durumu izleme
@@ -113,7 +113,7 @@ xBACnet artık BACnet nesnelerinin kolay yapılandırması ve izlenmesi için mo
 
 ![Kontrol Paneli](images/dashboard.png)
 
-#### 🏗️ BACnet Nesne Yönetimi
+#### BACnet Nesne Yönetimi
 Tüm BACnet nesne türleri için tam CRUD işlemleri:
 
 **Analog Nesneler**
@@ -178,3 +178,12 @@ Tüm BACnet nesne türleri için tam CRUD işlemleri:
 ## WeChat Grubu
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+
+## 🔖 Öneriler
+
+- 👉 [MyEMS](https://github.com/myems/myems), sektörde önde gelen açık kaynaklı bir enerji yönetim sistemidir. ISO 50001 (GB/T 23331-2020) standardını izler ve binalar, fabrikalar, alışveriş merkezleri, hastaneler, kampüsler ile enerji ve karbon merkezleri için geliştirilmiştir. Elektrik, su, gaz, soğutma, ısıtma ve karbon emisyonlarını toplar, analiz eder ve raporlar. Topluluk sürümü açık kaynak kalmaya kararlıdır. MyEMS, burada göz attığınız BACnet cihazlarından enerji verisi de alabilir.
+
+[Web sitesi myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: TypeScript ile yazılmış bir BACnet/IP ağ tarayıcısı. Protokol yığını, bina otomasyon cihazları için ASHRAE 135 standardına tamamen uygun olarak uygulanmıştır ve keşif, okuma, yazma, izleme, olaylar, zaman çizelgeleri ile yedekleme ve geri yükleme gibi günlük işlemleri destekler. [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

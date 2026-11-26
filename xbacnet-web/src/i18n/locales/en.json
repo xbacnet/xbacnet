@@ -43,6 +43,8 @@
     "refresh": "Refresh",
     "export": "Export",
     "import": "Import",
+    "create": "Create",
+    "update": "Update",
     "confirm": "Confirm",
     "yes": "Yes",
     "no": "No",
@@ -83,7 +85,21 @@
     "totalPoints": "Total Points",
     "alarmCount": "Alarm Count",
     "recentActivity": "Recent Activity",
-    "systemStatus": "System Status"
+    "systemStatus": "System Status",
+    "title": "XBACnet Dashboard",
+    "subtitle": "System overview and statistics",
+    "objectDistribution": "Object Distribution",
+    "totalObjects": "Total Objects",
+    "users": "Users",
+    "time": "Time",
+    "activityType": "Type",
+    "activityUser": "User",
+    "refreshed": "Activity refreshed",
+    "statsLoadFailed": "Failed to load statistics",
+    "active": "Active",
+    "inactive": "Inactive",
+    "fault": "Fault",
+    "maintenance": "Maintenance"
   },
   "table": {
     "noData": "No data available",
@@ -115,6 +131,17 @@
     "eventState": "Event State",
     "description": "Description",
     "units": "Units",
+    "subtitle": "Manage objects in the BACnet system",
+    "outOfService": "Out of Service",
+    "covIncrement": "COV Increment",
+    "polarity": "Polarity",
+    "numberOfStates": "Number of States",
+    "stateText": "State Text",
+    "relinquishDefault": "Relinquish Default",
+    "confirmDeleteNamed": "Are you sure you want to delete \"{name}\"?",
+    "confirmDeleteTitle": "Confirm Delete",
+    "required": "This field is required",
+    "statusFlagsRule": "Status flags must be 4 digits (0 or 1)",
     "add": "Add Object",
     "edit": "Edit Object",
     "delete": "Delete Object",
@@ -127,6 +154,7 @@
     "import": "Import"
   },
   "users": {
+    "subtitle": "Manage system users and permissions",
     "username": "Username",
     "displayName": "Display Name",
     "email": "Email",
@@ -150,7 +178,17 @@
     "fault": "Fault",
     "offNormal": "Off Normal",
     "highLimit": "High Limit",
-    "lowLimit": "Low Limit"
+    "lowLimit": "Low Limit",
+    "reverse": "Reverse"
+  },
+  "header": {
+    "home": "Home",
+    "profile": "Profile",
+    "settings": "Settings",
+    "confirmLogout": "Are you sure you want to logout?",
+    "confirmLogoutTitle": "Confirm Logout",
+    "loggedOut": "Logged out successfully",
+    "comingSoon": "Coming soon"
   },
   "messages": {
     "saveSuccess": "Saved successfully",
