@@ -11,9 +11,9 @@
       </el-button>
 
       <el-breadcrumb separator="/" class="breadcrumb">
-        <el-breadcrumb-item :to="{ path: '/' }">Home</el-breadcrumb-item>
-        <el-breadcrumb-item v-if="currentRoute.meta?.title">
-          {{ currentRoute.meta.title }}
+        <el-breadcrumb-item :to="{ path: '/' }">{{ $t('header.home') }}</el-breadcrumb-item>
+        <el-breadcrumb-item v-if="currentRoute.meta?.titleKey">
+          {{ $t(currentRoute.meta.titleKey) }}
         </el-breadcrumb-item>
       </el-breadcrumb>
     </div>
@@ -45,15 +45,15 @@
           <el-dropdown-menu>
             <el-dropdown-item command="profile">
               <el-icon><User /></el-icon>
-              Profile
+              {{ $t('header.profile') }}
             </el-dropdown-item>
             <el-dropdown-item command="settings">
               <el-icon><Setting /></el-icon>
-              Settings
+              {{ $t('header.settings') }}
             </el-dropdown-item>
             <el-dropdown-item divided command="logout">
               <el-icon><SwitchButton /></el-icon>
-              Logout
+              {{ $t('auth.logout') }}
             </el-dropdown-item>
           </el-dropdown-menu>
         </template>
@@ -68,12 +68,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAppStore } from '@/stores/app'
 import { useAuthStore } from '@/stores/auth'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { useI18n } from 'vue-i18n'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
 const route = useRoute()
 const router = useRouter()
 const appStore = useAppStore()
 const authStore = useAuthStore()
+const { t } = useI18n()
 
 const isCollapsed = computed(() => appStore.sidebarCollapsed)
 const currentTheme = computed(() => appStore.currentTheme)
@@ -98,26 +100,26 @@ async function handleCommand(command) {
   switch (command) {
     case 'profile':
       // Navigate to profile page
-      ElMessage.info('Profile page coming soon')
+      ElMessage.info(t('header.comingSoon'))
       break
     case 'settings':
       // Navigate to settings page
-      ElMessage.info('Settings page coming soon')
+      ElMessage.info(t('header.comingSoon'))
       break
     case 'logout':
       try {
         await ElMessageBox.confirm(
-          'Are you sure you want to logout?',
-          'Confirm Logout',
+          t('header.confirmLogout'),
+          t('header.confirmLogoutTitle'),
           {
-            confirmButtonText: 'Logout',
-            cancelButtonText: 'Cancel',
+            confirmButtonText: t('auth.logout'),
+            cancelButtonText: t('common.cancel'),
             type: 'warning'
           }
         )
 
         await authStore.logout()
-        ElMessage.success('Logged out successfully')
+        ElMessage.success(t('header.loggedOut'))
         router.push('/login')
       } catch (error) {
         // User cancelled
@@ -139,7 +141,10 @@ async function handleCommand(command) {
 .header-left {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
 }
 
 .sidebar-toggle {
@@ -171,7 +176,8 @@ async function handleCommand(command) {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .theme-toggle {

@@ -1,5 +1,5 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
-<h4 align="center">把任何数据发布为BACnet</h4>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
+<h4 align="center">万能BACnet网关，能把任何数据发布为BACnet</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
 
@@ -99,13 +99,13 @@ xBACnet现在包含一个现代化的基于Web的管理界面，用于轻松配�
 
 ### 功能特性
 
-#### 🔐 用户认证
+#### 用户认证
 - 安全的登录系统，支持基于角色的访问控制
 - 默认凭据：`administrator` / `!BACnetPro1`
 
 ![登录页面](images/login.png)
 
-#### 📊 仪表板
+#### 仪表板
 - 系统概览和实时统计信息
 - 显示对象分布情况的交互式图表
 - 系统状态监控
@@ -113,7 +113,7 @@ xBACnet现在包含一个现代化的基于Web的管理界面，用于轻松配�
 
 ![仪表板](images/dashboard.png)
 
-#### 🏗️ BACnet对象管理
+#### BACnet对象管理
 支持所有BACnet对象类型的完整CRUD操作：
 
 **模拟对象**
@@ -179,3 +179,12 @@ xBACnet现在包含一个现代化的基于Web的管理界面，用于轻松配�
 ## 微信群
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+
+## 🔖 推荐
+
+- 👉 [MyEMS](https://github.com/myems/myems) 是行业领先的开源能源管理系统。它遵循 ISO 50001（GB/T 23331-2020），面向建筑、工厂、商场、医院、园区和能碳管理中心，采集、分析并报表电、水、气、冷、热和碳排放。社区版承诺持续开源。MyEMS 也可以从您在此浏览的 BACnet 设备采集能源数据。
+
+[官网 myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: 一个用 TypeScript 编写的 BACnet/IP 网络浏览工具。协议栈完全依据 ASHRAE 135 标准实现，面向楼宇自动化设备，支持发现、读取、写入、监视、事件、 日程表与备份恢复等日常运维工作。 [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

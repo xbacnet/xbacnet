@@ -1,4 +1,4 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
 <h4 align="center">نشر أي بيانات كـ BACnet</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
@@ -99,13 +99,13 @@ xBACnet يتضمن الآن واجهة إدارة ويب حديثة لتسهيل
 
 ### الميزات
 
-#### 🔐 مصادقة المستخدم
+#### مصادقة المستخدم
 - نظام تسجيل دخول آمن مع تحكم في الوصول قائم على الأدوار
 - بيانات الاعتماد الافتراضية: `administrator` / `!BACnetPro1`
 
 ![صفحة تسجيل الدخول](images/login.png)
 
-#### 📊 لوحة التحكم
+#### لوحة التحكم
 - نظرة عامة على النظام مع إحصائيات في الوقت الفعلي
 - رسوم بيانية تفاعلية تُظهر توزيع الكائنات
 - مراقبة حالة النظام
@@ -113,7 +113,7 @@ xBACnet يتضمن الآن واجهة إدارة ويب حديثة لتسهيل
 
 ![لوحة التحكم](images/dashboard.png)
 
-#### 🏗️ إدارة كائنات BACnet
+#### إدارة كائنات BACnet
 عمليات CRUD كاملة لجميع أنواع كائنات BACnet:
 
 **كائنات التناظرية**
@@ -178,3 +178,12 @@ xBACnet يتضمن الآن واجهة إدارة ويب حديثة لتسهيل
 ## مجموعة WeChat
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+
+## 🔖 توصيات
+
+- 👉 [MyEMS](https://github.com/myems/myems) نظام رائد في القطاع لإدارة الطاقة ومفتوح المصدر. يتبع معيار ISO 50001 (GB/T 23331-2020) ومصمم للمباني والمصانع والمراكز التجارية والمستشفيات والحرم الجامعي ومراكز الطاقة والكربون. يجمع ويحلل ويُبلغ عن الكهرباء والماء والغاز والتبريد والتدفئة وانبعاثات الكربون. تلتزم النسخة المجتمعية بالبقاء مفتوحة المصدر. يمكن لـ MyEMS أيضًا جمع بيانات الطاقة من أجهزة BACnet التي تتصفحها هنا.
+
+[الموقع myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: متصفح شبكة BACnet/IP مكتوب بلغة TypeScript. مكدس البروتوكول مُنفَّذ بالكامل وفق معيار ASHRAE 135 لأجهزة أتمتة المباني، ويدعم الأعمال اليومية مثل الاكتشاف والقراءة والكتابة والمراقبة والأحداث والجداول الزمنية والنسخ الاحتياطي والاستعادة. [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

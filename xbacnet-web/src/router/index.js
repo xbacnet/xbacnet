@@ -42,7 +42,7 @@ const routes = [
         name: 'Dashboard',
         component: Dashboard,
         meta: {
-          title: 'Dashboard',
+          titleKey: 'navigation.dashboard',
           icon: 'Dashboard'
         }
       },
@@ -51,7 +51,7 @@ const routes = [
         name: 'AnalogInputs',
         component: AnalogInputs,
         meta: {
-          title: 'Analog Inputs',
+          titleKey: 'navigation.analogInputs',
           icon: 'TrendCharts'
         }
       },
@@ -60,7 +60,7 @@ const routes = [
         name: 'AnalogOutputs',
         component: AnalogOutputs,
         meta: {
-          title: 'Analog Outputs',
+          titleKey: 'navigation.analogOutputs',
           icon: 'Setting'
         }
       },
@@ -69,7 +69,7 @@ const routes = [
         name: 'AnalogValues',
         component: AnalogValues,
         meta: {
-          title: 'Analog Values',
+          titleKey: 'navigation.analogValues',
           icon: 'DataAnalysis'
         }
       },
@@ -78,7 +78,7 @@ const routes = [
         name: 'BinaryInputs',
         component: BinaryInputs,
         meta: {
-          title: 'Binary Inputs',
+          titleKey: 'navigation.binaryInputs',
           icon: 'Switch'
         }
       },
@@ -87,7 +87,7 @@ const routes = [
         name: 'BinaryOutputs',
         component: BinaryOutputs,
         meta: {
-          title: 'Binary Outputs',
+          titleKey: 'navigation.binaryOutputs',
           icon: 'Operation'
         }
       },
@@ -96,7 +96,7 @@ const routes = [
         name: 'BinaryValues',
         component: BinaryValues,
         meta: {
-          title: 'Binary Values',
+          titleKey: 'navigation.binaryValues',
           icon: 'Monitor'
         }
       },
@@ -105,7 +105,7 @@ const routes = [
         name: 'MultiStateInputs',
         component: MultiStateInputs,
         meta: {
-          title: 'Multi-state Inputs',
+          titleKey: 'navigation.multistateInputs',
           icon: 'Grid'
         }
       },
@@ -114,7 +114,7 @@ const routes = [
         name: 'MultiStateOutputs',
         component: MultiStateOutputs,
         meta: {
-          title: 'Multi-state Outputs',
+          titleKey: 'navigation.multistateOutputs',
           icon: 'Menu'
         }
       },
@@ -123,7 +123,7 @@ const routes = [
         name: 'MultiStateValues',
         component: MultiStateValues,
         meta: {
-          title: 'Multi-state Values',
+          titleKey: 'navigation.multistateValues',
           icon: 'List'
         }
       },
@@ -132,7 +132,7 @@ const routes = [
         name: 'UserManagement',
         component: UserManagement,
         meta: {
-          title: 'User Management',
+          titleKey: 'navigation.users',
           icon: 'User'
         }
       },
@@ -141,7 +141,7 @@ const routes = [
         name: 'TestI18n',
         component: TestI18n,
         meta: {
-          title: 'Test I18n',
+          titleKey: 'app.title',
           icon: 'Setting'
         }
       }

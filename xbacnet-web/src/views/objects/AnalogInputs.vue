@@ -3,7 +3,7 @@
     <!-- Page Header -->
     <div class="page-header">
       <h1>{{ $t('navigation.analogInputs') }}</h1>
-      <p>{{ $t('objects.description') }}</p>
+      <p>{{ $t('objects.subtitle') }}</p>
     </div>
     
     <!-- Action Buttons -->
@@ -35,31 +35,31 @@
             <span class="value-display">{{ row.present_value }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="description" :label="$t('objects.description')" min-width="200" />
-        <el-table-column prop="units" :label="$t('objects.units')" width="120" />
+        <el-table-column prop="description" :label="$t('objects.description')" min-width="160" show-overflow-tooltip />
+        <el-table-column prop="units" :label="$t('objects.units')" min-width="100" show-overflow-tooltip />
         <el-table-column prop="event_state" :label="$t('objects.eventState')" width="120">
           <template #default="{ row }">
             <el-tag :type="getEventStateType(row.event_state)">
-              {{ row.event_state }}
+              {{ eventStateLabel(row.event_state) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="out_of_service" label="Out of Service" width="120">
+        <el-table-column prop="out_of_service" :label="$t('objects.outOfService')" width="120">
           <template #default="{ row }">
             <el-tag :type="row.out_of_service ? 'danger' : 'success'">
-              {{ row.out_of_service ? 'Yes' : 'No' }}
+              {{ row.out_of_service ? $t('common.yes') : $t('common.no') }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="Actions" width="200" fixed="right">
+        <el-table-column :label="$t('common.actions')" width="200" fixed="right">
           <template #default="{ row }">
             <el-button size="small" @click="editObject(row)">
               <el-icon><Edit /></el-icon>
-              Edit
+              {{ $t('common.edit') }}
             </el-button>
             <el-button size="small" type="danger" @click="deleteObject(row)">
               <el-icon><Delete /></el-icon>
-              Delete
+              {{ $t('common.delete') }}
             </el-button>
           </template>
         </el-table-column>
@@ -92,7 +92,7 @@
         :rules="formRules"
         label-width="140px"
       >
-        <el-form-item label="Object Identifier" prop="object_identifier">
+        <el-form-item :label="$t('objects.objectIdentifier')" prop="object_identifier">
           <el-input-number
             v-model="formData.object_identifier"
             :min="1"
@@ -101,11 +101,11 @@
           />
         </el-form-item>
         
-        <el-form-item label="Object Name" prop="object_name">
+        <el-form-item :label="$t('objects.objectName')" prop="object_name">
           <el-input v-model="formData.object_name" />
         </el-form-item>
         
-        <el-form-item label="Present Value" prop="present_value">
+        <el-form-item :label="$t('objects.presentValue')" prop="present_value">
           <el-input-number
             v-model="formData.present_value"
             :precision="3"
@@ -113,33 +113,33 @@
           />
         </el-form-item>
         
-        <el-form-item label="Description">
+        <el-form-item :label="$t('objects.description')">
           <el-input v-model="formData.description" type="textarea" />
         </el-form-item>
         
-        <el-form-item label="Status Flags" prop="status_flags">
+        <el-form-item :label="$t('objects.statusFlags')" prop="status_flags">
           <el-input v-model="formData.status_flags" maxlength="4" />
         </el-form-item>
         
-        <el-form-item label="Event State" prop="event_state">
+        <el-form-item :label="$t('objects.eventState')" prop="event_state">
           <el-select v-model="formData.event_state" style="width: 100%">
-            <el-option label="Normal" value="normal" />
-            <el-option label="Fault" value="fault" />
-            <el-option label="Off Normal" value="offnormal" />
-            <el-option label="High Limit" value="highLimit" />
-            <el-option label="Low Limit" value="lowLimit" />
+            <el-option :label="$t('states.normal')" value="normal" />
+            <el-option :label="$t('states.fault')" value="fault" />
+            <el-option :label="$t('states.offNormal')" value="offnormal" />
+            <el-option :label="$t('states.highLimit')" value="highLimit" />
+            <el-option :label="$t('states.lowLimit')" value="lowLimit" />
           </el-select>
         </el-form-item>
         
-        <el-form-item label="Out of Service" prop="out_of_service">
+        <el-form-item :label="$t('objects.outOfService')" prop="out_of_service">
           <el-switch v-model="formData.out_of_service" />
         </el-form-item>
         
-        <el-form-item label="Units" prop="units">
+        <el-form-item :label="$t('objects.units')" prop="units">
           <el-input v-model="formData.units" />
         </el-form-item>
         
-        <el-form-item label="COV Increment">
+        <el-form-item :label="$t('objects.covIncrement')">
           <el-input-number
             v-model="formData.cov_increment"
             :min="0"
@@ -150,9 +150,9 @@
       </el-form>
       
       <template #footer>
-        <el-button @click="dialogVisible = false">Cancel</el-button>
+        <el-button @click="dialogVisible = false">{{ $t('common.cancel') }}</el-button>
         <el-button type="primary" @click="submitForm" :loading="submitting">
-          {{ isEdit ? 'Update' : 'Create' }}
+          {{ isEdit ? $t('common.update') : $t('common.create') }}
         </el-button>
       </template>
     </el-dialog>
@@ -163,6 +163,7 @@
 import { ref, reactive, onMounted, computed } from 'vue'
 import { apiService } from '@/services/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { useI18n } from 'vue-i18n'
 
 // Reactive data
 const loading = ref(false)
@@ -174,49 +175,50 @@ const pageSize = ref(20)
 const total = ref(0)
 const tableData = ref([])
 const formRef = ref()
+const { t } = useI18n()
 
 // Form data
 const formData = reactive({
-  object_identifier: null,
-  object_name: '',
-  present_value: 0,
-  description: '',
-  status_flags: '0000',
-  event_state: 'normal',
-  out_of_service: false,
-  units: '',
-  cov_increment: 1.0
-})
+    object_identifier: null,
+    object_name: '',
+    present_value: 0,
+    description: '',
+    status_flags: '0000',
+    event_state: 'normal',
+    out_of_service: false,
+    units: '',
+    cov_increment: 1.0,
+  })
 
 // Form validation rules
-const formRules = {
+const formRules = computed(() => ({
   object_identifier: [
-    { required: true, message: 'Please enter object identifier', trigger: 'blur' }
+    { required: true, message: t('objects.required'), trigger: 'blur' }
   ],
   object_name: [
-    { required: true, message: 'Please enter object name', trigger: 'blur' }
+    { required: true, message: t('objects.required'), trigger: 'blur' }
   ],
   present_value: [
-    { required: true, message: 'Please enter present value', trigger: 'blur' }
+    { required: true, message: t('objects.required'), trigger: 'blur' }
   ],
   status_flags: [
-    { required: true, message: 'Please enter status flags', trigger: 'blur' },
-    { pattern: /^[01]{4}$/, message: 'Status flags must be 4 digits (0 or 1)', trigger: 'blur' }
+    { required: true, message: t('objects.required'), trigger: 'blur' },
+    { pattern: /^[01]{4}$/, message: t('objects.statusFlagsRule'), trigger: 'blur' }
   ],
   event_state: [
-    { required: true, message: 'Please select event state', trigger: 'change' }
+    { required: true, message: t('objects.required'), trigger: 'change' }
   ],
   out_of_service: [
-    { required: true, message: 'Please select out of service status', trigger: 'change' }
+    { required: true, message: t('objects.required'), trigger: 'change' }
   ],
   units: [
-    { required: true, message: 'Please enter units', trigger: 'blur' }
-  ]
-}
+    { required: true, message: t('objects.required'), trigger: 'blur' }
+  ],
+}))
 
 // Computed
 const dialogTitle = computed(() => {
-  return isEdit.value ? 'Edit Analog Input' : 'Create Analog Input'
+  return isEdit.value ? t('objects.edit') : t('objects.add')
 })
 
 // Methods
@@ -232,7 +234,7 @@ async function loadData() {
     total.value = response.pagination.total
   } catch (error) {
     console.error('Failed to load analog inputs:', error)
-    ElMessage.error('Failed to load analog inputs')
+    ElMessage.error(t('messages.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -247,28 +249,48 @@ function showCreateDialog() {
 function editObject(row) {
   isEdit.value = true
   Object.assign(formData, row)
+  if (Array.isArray(formData.state_text)) {
+    formData.state_text = formData.state_text.join(';')
+  }
   dialogVisible.value = true
+}
+
+function buildPayload() {
+  const payload = { ...formData }
+  delete payload.id
+  if (!payload.description) {
+    delete payload.description
+  }
+  if (typeof payload.state_text === 'string') {
+    const parts = payload.state_text.split(';').map(item => item.trim()).filter(Boolean)
+    if (parts.length) {
+      payload.state_text = parts
+    } else {
+      delete payload.state_text
+    }
+  }
+  return payload
 }
 
 async function deleteObject(row) {
   try {
     await ElMessageBox.confirm(
-      `Are you sure you want to delete analog input "${row.object_name}"?`,
-      'Confirm Delete',
+      t('objects.confirmDeleteNamed', { name: row.object_name }),
+      t('objects.confirmDeleteTitle'),
       {
-        confirmButtonText: 'Delete',
-        cancelButtonText: 'Cancel',
+        confirmButtonText: t('common.delete'),
+        cancelButtonText: t('common.cancel'),
         type: 'warning'
       }
     )
     
     await apiService.deleteAnalogInput(row.id)
-    ElMessage.success('Analog input deleted successfully')
+    ElMessage.success(t('messages.deleteSuccess'))
     loadData()
   } catch (error) {
     if (error !== 'cancel') {
       console.error('Failed to delete analog input:', error)
-      ElMessage.error('Failed to delete analog input')
+      ElMessage.error(t('messages.deleteFailed'))
     }
   }
 }
@@ -283,18 +305,18 @@ async function submitForm() {
     submitting.value = true
     
     if (isEdit.value) {
-      await apiService.updateAnalogInput(formData.id, formData)
-      ElMessage.success('Analog input updated successfully')
+      await apiService.updateAnalogInput(formData.id, buildPayload())
+      ElMessage.success(t('messages.saveSuccess'))
     } else {
-      await apiService.createAnalogInput(formData)
-      ElMessage.success('Analog input created successfully')
+      await apiService.createAnalogInput(buildPayload())
+      ElMessage.success(t('messages.saveSuccess'))
     }
     
     dialogVisible.value = false
     loadData()
   } catch (error) {
     console.error('Failed to save analog input:', error)
-    ElMessage.error('Failed to save analog input')
+    ElMessage.error(t('messages.saveFailed'))
   } finally {
     submitting.value = false
   }
@@ -306,16 +328,16 @@ function resetForm() {
   }
   
   Object.assign(formData, {
-    object_identifier: null,
-    object_name: '',
-    present_value: 0,
-    description: '',
-    status_flags: '0000',
-    event_state: 'normal',
-    out_of_service: false,
-    units: '',
-    cov_increment: 1.0
-  })
+  object_identifier: null,
+  object_name: '',
+  present_value: 0,
+  description: '',
+  status_flags: '0000',
+  event_state: 'normal',
+  out_of_service: false,
+  units: '',
+  cov_increment: 1.0,
+})
 }
 
 function handleSizeChange(newSize) {
@@ -327,6 +349,18 @@ function handleSizeChange(newSize) {
 function handleCurrentChange(newPage) {
   currentPage.value = newPage
   loadData()
+}
+
+function eventStateLabel(state) {
+  const keyMap = {
+    normal: 'normal',
+    fault: 'fault',
+    offnormal: 'offNormal',
+    highLimit: 'highLimit',
+    lowLimit: 'lowLimit'
+  }
+  const key = keyMap[state]
+  return key ? t('states.' + key) : state
 }
 
 function getEventStateType(state) {

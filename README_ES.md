@@ -1,4 +1,4 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
 <h4 align="center">Publicar cualquier dato como BACnet</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
@@ -99,13 +99,13 @@ xBACnet ahora incluye una interfaz de gestión web moderna para facilitar la con
 
 ### Características
 
-#### 🔐 Autenticación de Usuario
+#### Autenticación de Usuario
 - Sistema de inicio de sesión seguro con control de acceso basado en roles
 - Credenciales por defecto: `administrator` / `!BACnetPro1`
 
 ![Página de Inicio de Sesión](images/login.png)
 
-#### 📊 Panel de Control
+#### Panel de Control
 - Resumen del sistema con estadísticas en tiempo real
 - Gráficos interactivos mostrando distribución de objetos
 - Monitoreo del estado del sistema
@@ -113,7 +113,7 @@ xBACnet ahora incluye una interfaz de gestión web moderna para facilitar la con
 
 ![Panel de Control](images/dashboard.png)
 
-#### 🏗️ Gestión de Objetos BACnet
+#### Gestión de Objetos BACnet
 Operaciones CRUD completas para todos los tipos de objetos BACnet:
 
 **Objetos Analógicos**
@@ -178,3 +178,12 @@ Operaciones CRUD completas para todos los tipos de objetos BACnet:
 ## Grupo WeChat
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+
+## 🔖 Recomendaciones
+
+- 👉 [MyEMS](https://github.com/myems/myems) es un sistema de gestión de energía de código abierto líder en el sector. Sigue la norma ISO 50001 (GB/T 23331-2020) y está pensado para edificios, fábricas, centros comerciales, hospitales, campus y centros de energía y carbono. Recopila, analiza e informa sobre electricidad, agua, gas, frío, calor y emisiones de carbono. La edición comunitaria se compromete a seguir siendo de código abierto. MyEMS también puede adquirir datos energéticos de los dispositivos BACnet que consulta aquí.
+
+[Sitio web myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: Un navegador de red BACnet/IP escrito en TypeScript. La pila de protocolos se implementa por completo según la norma ASHRAE 135 para equipos de automatización de edificios, y admite operaciones diarias como descubrimiento, lectura, escritura, supervisión, eventos, horarios, y copia de seguridad y restauración. [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

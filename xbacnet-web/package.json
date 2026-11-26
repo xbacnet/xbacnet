@@ -1,6 +1,6 @@
 {
   "name": "xbacnet-web",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "XBACnet Web Management Interface",
   "type": "module",
   "scripts": {

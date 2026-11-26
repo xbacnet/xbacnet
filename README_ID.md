@@ -1,4 +1,4 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
 <h4 align="center">Publikasikan data apa pun sebagai BACnet</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
@@ -99,13 +99,13 @@ xBACnet sekarang menyertakan antarmuka manajemen web modern untuk memudahkan kon
 
 ### Fitur
 
-#### 🔐 Autentikasi Pengguna
+#### Autentikasi Pengguna
 - Sistem login aman dengan kontrol akses berbasis peran
 - Kredensial default: `administrator` / `!BACnetPro1`
 
 ![Halaman Login](images/login.png)
 
-#### 📊 Dashboard
+#### Dashboard
 - Ringkasan sistem dengan statistik real-time
 - Grafik interaktif menampilkan distribusi objek
 - Pemantauan status sistem
@@ -113,7 +113,7 @@ xBACnet sekarang menyertakan antarmuka manajemen web modern untuk memudahkan kon
 
 ![Dashboard](images/dashboard.png)
 
-#### 🏗️ Manajemen Objek BACnet
+#### Manajemen Objek BACnet
 Operasi CRUD lengkap untuk semua jenis objek BACnet:
 
 **Objek Analog**
@@ -178,3 +178,12 @@ Operasi CRUD lengkap untuk semua jenis objek BACnet:
 ## Grup WeChat
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+
+## 🔖 Rekomendasi
+
+- 👉 [MyEMS](https://github.com/myems/myems) adalah sistem manajemen energi sumber terbuka yang terdepan di industri. Sistem ini mengikuti ISO 50001 (GB/T 23331-2020) dan dibuat untuk gedung, pabrik, mal, rumah sakit, kampus, serta pusat energi dan karbon. Sistem ini mengumpulkan, menganalisis, dan melaporkan listrik, air, gas, pendinginan, pemanasan, dan emisi karbon. Edisi komunitas berkomitmen untuk tetap sumber terbuka. MyEMS juga dapat mengambil data energi dari perangkat BACnet yang Anda telusuri di sini.
+
+[Situs myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: Peramban jaringan BACnet/IP yang ditulis dalam TypeScript. Tumpukan protokol diimplementasikan sepenuhnya sesuai standar ASHRAE 135 untuk perangkat otomasi gedung, dan mendukung operasi harian seperti penemuan, pembacaan, penulisan, pemantauan, peristiwa, jadwal, serta pencadangan dan pemulihan. [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

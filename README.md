@@ -1,4 +1,4 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
 <h4 align="center">Publish Any Data as BACnet</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
@@ -101,13 +101,13 @@ xBACnet now includes a modern web-based management interface for easy configurat
 
 ### Features
 
-#### 🔐 User Authentication
+#### User Authentication
 - Secure login system with role-based access control
 - Default credentials: `administrator` / `!BACnetPro1`
 
 ![Login Page](images/login.png)
 
-#### 📊 Dashboard
+#### Dashboard
 - System overview with real-time statistics
 - Interactive charts showing object distribution
 - System status monitoring
@@ -115,7 +115,7 @@ xBACnet now includes a modern web-based management interface for easy configurat
 
 ![Dashboard](images/dashboard.png)
 
-#### 🏗️ BACnet Object Management
+#### BACnet Object Management
 Complete CRUD operations for all BACnet object types:
 
 **Analog Objects**
@@ -181,3 +181,11 @@ Complete CRUD operations for all BACnet object types:
 ## WeChat Group
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+## 🔖 AD Links
+
+- 👉 [MyEMS](https://github.com/myems/myems) is an industry-leading open-source energy management system. It follows ISO 50001 (GB/T 23331-2020) and is built for buildings, factories, malls, hospitals, campuses, and energy-and-carbon centres. It collects, analyses, and reports electricity, water, gas, cooling, heating, and carbon emissions. The community edition is committed to staying open source. MyEMS can also acquire energy data from the BACnet devices you browse here.
+
+[Website myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: A BACnet/IP network browser written in TypeScript. The protocol stack is implemented entirely to the ASHRAE 135 standard for building automation devices, and supports daily operations such as discovery, read, write, monitoring, events, schedules, and backup and restore. [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

@@ -8,10 +8,11 @@ Author: XBACnet Team
 Date: 2024
 """
 
+import copy
 import jsonschema
 import mysql.connector
 from mysql.connector import Error
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any
 from decimal import Decimal
 from config import DATABASE_CONFIG
@@ -19,6 +20,20 @@ import logging
 
 # Configure logger
 logger = logging.getLogger(__name__)
+
+STATE_TEXT_TABLES = {
+    'tbl_multi_state_input_objects',
+    'tbl_multi_state_output_objects',
+    'tbl_multi_state_value_objects',
+}
+
+
+class DuplicateIdentifier(Exception):
+    """Raised when a BACnet object_identifier already exists in the same table."""
+
+    def __init__(self, object_identifier):
+        self.object_identifier = object_identifier
+        super().__init__(f'object_identifier {object_identifier} already exists')
 
 # JSON Schemas for validation
 ANALOG_INPUT_SCHEMA = {
@@ -89,6 +104,21 @@ BINARY_OUTPUT_SCHEMA = {
     },
     "required": ["object_identifier", "object_name", "present_value", "status_flags",
                 "event_state", "out_of_service", "polarity", "relinquish_default"]
+}
+
+BINARY_VALUE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "object_identifier": {"type": "integer", "minimum": 1},
+        "object_name": {"type": "string", "minLength": 1, "maxLength": 255},
+        "present_value": {"type": "string", "enum": ["active", "inactive"]},
+        "description": {"type": "string", "maxLength": 255},
+        "status_flags": {"type": "string", "pattern": "^[01]{4}$"},
+        "event_state": {"type": "string", "enum": ["normal", "fault", "offnormal"]},
+        "out_of_service": {"type": "boolean"}
+    },
+    "required": ["object_identifier", "object_name", "present_value", "status_flags",
+                "event_state", "out_of_service"]
 }
 
 MULTI_STATE_INPUT_SCHEMA = {
@@ -183,7 +213,9 @@ class BaseModel:
             schema (dict): JSON schema for validation
         """
         self.table_name = table_name
-        self.schema = schema
+        self.schema = copy.deepcopy(schema)
+        # Reject fields that are not real columns so they become 400, not SQL 500.
+        self.schema['additionalProperties'] = False
 
     def _get_connection(self):
         """
@@ -199,25 +231,76 @@ class BaseModel:
             logger.error(f"Error connecting to MySQL database: {e}")
             raise
 
+    def _normalize(self, data: Dict) -> Dict:
+        """
+        Coerce client values and drop non-columns before schema validation.
+
+        The row id is assigned by the database. Null optionals are omitted so
+        they do not fail type checks or get written as unknown columns.
+        """
+        normalized = dict(data)
+        normalized.pop('id', None)
+        if isinstance(normalized.get('out_of_service'), int) and normalized['out_of_service'] in (0, 1):
+            normalized['out_of_service'] = bool(normalized['out_of_service'])
+        known = set(self.schema.get('properties', {}))
+        return {
+            key: value
+            for key, value in normalized.items()
+            if value is not None or key not in known
+        }
+
+    def _prepare_storage(self, data: Dict) -> Dict:
+        """Convert API values into the column types stored in MySQL."""
+        prepared = dict(data)
+        state_text = prepared.get('state_text')
+        if isinstance(state_text, list):
+            prepared['state_text'] = ';'.join(str(item) for item in state_text)
+        return prepared
+
+    def _serialize_row(self, row: Dict) -> Dict:
+        """Convert database values into the JSON types described by the schema."""
+        serialized = {}
+        for key, value in row.items():
+            if isinstance(value, Decimal):
+                serialized[key] = float(value)
+            elif key == 'out_of_service' and isinstance(value, int):
+                serialized[key] = bool(value)
+            elif key == 'state_text' and self.table_name in STATE_TEXT_TABLES:
+                if isinstance(value, str) and value:
+                    serialized[key] = value.split(';')
+                else:
+                    serialized[key] = None
+            else:
+                serialized[key] = value
+        return serialized
+
     def validate_data(self, data: Dict) -> Dict:
         """
-        Validate data against JSON schema.
+        Validate a full create payload against the JSON schema.
 
         Args:
             data (dict): Data to validate
 
         Returns:
-            dict: Validated data
+            dict: Validated data ready to insert
 
         Raises:
             jsonschema.ValidationError: If validation fails
         """
-        try:
-            jsonschema.validate(data, self.schema)
-            return data
-        except jsonschema.ValidationError as e:
-            logger.error(f"Data validation error: {e}")
-            raise
+        normalized = self._normalize(data)
+        jsonschema.validate(normalized, self.schema)
+        return self._prepare_storage(normalized)
+
+    def validate_partial(self, data: Dict) -> Dict:
+        """
+        Validate a partial update. Only supplied properties are checked.
+        """
+        normalized = self._normalize(data)
+        partial_schema = copy.deepcopy(self.schema)
+        partial_schema.pop('required', None)
+        partial_schema['minProperties'] = 1
+        jsonschema.validate(normalized, partial_schema)
+        return self._prepare_storage(normalized)
 
     def get_all(self, page: int = 1, page_size: int = 20) -> Dict:
         """
@@ -247,17 +330,7 @@ class BaseModel:
             data_query = f"SELECT * FROM {self.table_name} ORDER BY id LIMIT %s OFFSET %s"
             cursor.execute(data_query, (page_size, offset))
             data = cursor.fetchall()
-
-            # Convert Decimal objects to float for JSON serialization
-            serialized_data = []
-            for row in data or []:
-                serialized_row = {}
-                for key, value in row.items():
-                    if isinstance(value, Decimal):
-                        serialized_row[key] = float(value)
-                    else:
-                        serialized_row[key] = value
-                serialized_data.append(serialized_row)
+            serialized_data = [self._serialize_row(row) for row in data or []]
 
             return {
                 'data': serialized_data,
@@ -295,17 +368,7 @@ class BaseModel:
             query = f"SELECT * FROM {self.table_name} WHERE id = %s"
             cursor.execute(query, (object_id,))
             result = cursor.fetchone()
-
-            # Convert Decimal objects to float for JSON serialization
-            if result:
-                serialized_result = {}
-                for key, value in result.items():
-                    if isinstance(value, Decimal):
-                        serialized_result[key] = float(value)
-                    else:
-                        serialized_result[key] = value
-                return serialized_result
-            return None
+            return self._serialize_row(result) if result else None
         except Error as e:
             logger.error(f"Error in get_by_id: {e}")
             raise
@@ -333,17 +396,7 @@ class BaseModel:
             query = f"SELECT * FROM {self.table_name} WHERE object_identifier = %s"
             cursor.execute(query, (object_identifier,))
             result = cursor.fetchone()
-
-            # Convert Decimal objects to float for JSON serialization
-            if result:
-                serialized_result = {}
-                for key, value in result.items():
-                    if isinstance(value, Decimal):
-                        serialized_result[key] = float(value)
-                    else:
-                        serialized_result[key] = value
-                return serialized_result
-            return None
+            return self._serialize_row(result) if result else None
         except Error as e:
             logger.error(f"Error in get_by_identifier: {e}")
             raise
@@ -367,10 +420,12 @@ class BaseModel:
         cursor = None
         try:
             validated_data = self.validate_data(data)
+            if self.get_by_identifier(validated_data['object_identifier']):
+                raise DuplicateIdentifier(validated_data['object_identifier'])
+
             connection = self._get_connection()
             cursor = connection.cursor()
 
-            # Build INSERT query
             columns = list(validated_data.keys())
             placeholders = ', '.join(['%s'] * len(columns))
             values = list(validated_data.values())
@@ -383,6 +438,8 @@ class BaseModel:
             logger.error(f"Error in create: {e}")
             if connection:
                 connection.rollback()
+            if getattr(e, 'errno', None) == 1062:
+                raise DuplicateIdentifier(data.get('object_identifier')) from e
             raise
         finally:
             if cursor:
@@ -404,11 +461,18 @@ class BaseModel:
         connection = None
         cursor = None
         try:
-            validated_data = self.validate_data(data)
+            if not self.get_by_id(object_id):
+                return False
+
+            validated_data = self.validate_partial(data)
+            if 'object_identifier' in validated_data:
+                existing = self.get_by_identifier(validated_data['object_identifier'])
+                if existing and existing.get('id') != object_id:
+                    raise DuplicateIdentifier(validated_data['object_identifier'])
+
             connection = self._get_connection()
             cursor = connection.cursor()
 
-            # Build UPDATE query
             set_clauses = [f"{key} = %s" for key in validated_data.keys()]
             values = list(validated_data.values()) + [object_id]
 
@@ -871,6 +935,61 @@ class UserModel:
             if connection and connection.is_connected():
                 connection.close()
 
+    def create_session(self, user_uuid: str, hours: int = 12) -> str:
+        """
+        Persist a login session and return its bearer token.
+
+        Args:
+            user_uuid (str): User UUID stored on tbl_users
+            hours (int): Session lifetime in hours
+
+        Returns:
+            str: Opaque session token
+        """
+        import secrets
+        connection = None
+        cursor = None
+        try:
+            token = secrets.token_urlsafe(32)
+            expires = datetime.utcnow() + timedelta(hours=hours)
+            connection = self._get_connection()
+            cursor = connection.cursor()
+            query = ("INSERT INTO tbl_sessions (user_uuid, token, utc_expires) "
+                     "VALUES (%s, %s, %s)")
+            cursor.execute(query, (user_uuid, token, expires.strftime('%Y-%m-%d %H:%M:%S')))
+            connection.commit()
+            return token
+        except Error as e:
+            logger.error(f"Error in create_session: {e}")
+            if connection:
+                connection.rollback()
+            raise
+        finally:
+            if cursor:
+                cursor.close()
+            if connection and connection.is_connected():
+                connection.close()
+
+    def revoke_sessions(self, user_uuid: str) -> None:
+        """Delete every session belonging to a user."""
+        connection = None
+        cursor = None
+        try:
+            connection = self._get_connection()
+            cursor = connection.cursor()
+            cursor.execute("DELETE FROM tbl_sessions WHERE user_uuid = %s", (user_uuid,))
+            connection.commit()
+        except Error as e:
+            logger.error(f"Error in revoke_sessions: {e}")
+            if connection:
+                connection.rollback()
+            raise
+        finally:
+            if cursor:
+                cursor.close()
+            if connection and connection.is_connected():
+                connection.close()
+
     def logout(self, user_id: int = None, name: str = None) -> bool:
         """
         Logout user by ID or name.
@@ -892,11 +1011,13 @@ class UserModel:
             if user_id:
                 user = self.get_by_id(user_id)
                 if user:
+                    self.revoke_sessions(user['uuid'])
                     logger.info(f"User {user['name']} (ID: {user_id}) logged out")
                     return True
             elif name:
                 user = self.get_by_name(name)
                 if user:
+                    self.revoke_sessions(user['uuid'])
                     logger.info(f"User {name} (ID: {user['id']}) logged out")
                     return True
 
@@ -911,7 +1032,7 @@ AnalogOutputModel = BaseModel('tbl_analog_output_objects', ANALOG_OUTPUT_SCHEMA)
 AnalogValueModel = BaseModel('tbl_analog_value_objects', ANALOG_INPUT_SCHEMA)  # Same schema as input
 BinaryInputModel = BaseModel('tbl_binary_input_objects', BINARY_INPUT_SCHEMA)
 BinaryOutputModel = BaseModel('tbl_binary_output_objects', BINARY_OUTPUT_SCHEMA)
-BinaryValueModel = BaseModel('tbl_binary_value_objects', BINARY_INPUT_SCHEMA)  # Same schema as input
+BinaryValueModel = BaseModel('tbl_binary_value_objects', BINARY_VALUE_SCHEMA)
 MultiStateInputModel = BaseModel('tbl_multi_state_input_objects', MULTI_STATE_INPUT_SCHEMA)
 MultiStateOutputModel = BaseModel('tbl_multi_state_output_objects', MULTI_STATE_OUTPUT_SCHEMA)
 MultiStateValueModel = BaseModel('tbl_multi_state_value_objects', MULTI_STATE_INPUT_SCHEMA)  # Same schema as input

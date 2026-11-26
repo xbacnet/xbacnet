@@ -1,24 +1,38 @@
 <template>
-  <div id="app">
-    <!-- Login page - no sidebar -->
-    <div v-if="!isAuthenticated" class="login-layout">
-      <router-view />
-    </div>
+  <el-config-provider :locale="elementLocale">
+    <div id="app">
+      <!-- Login page - no sidebar -->
+      <div v-if="!isAuthenticated" class="login-layout">
+        <router-view />
+      </div>
 
-    <!-- Main layout - let router handle the layout -->
-    <div v-else>
-      <router-view />
+      <!-- Main layout - let router handle the layout -->
+      <div v-else>
+        <router-view />
+      </div>
     </div>
-  </div>
+  </el-config-provider>
 </template>
 
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
+import zhTw from 'element-plus/es/locale/lang/zh-tw'
+import en from 'element-plus/es/locale/lang/en'
 
 const authStore = useAuthStore()
+const { locale } = useI18n()
+
+const elementLocales = {
+  en,
+  'zh-CN': zhCn,
+  'zh-TW': zhTw
+}
 
 const isAuthenticated = computed(() => authStore.isAuthenticated)
+const elementLocale = computed(() => elementLocales[locale.value] || en)
 </script>
 
 <style lang="scss">

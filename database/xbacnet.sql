@@ -36,7 +36,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_analog_input_objects` (
   `out_of_service` BOOLEAN NOT NULL,
   `units` VARCHAR(255)  NOT NULL,
   `cov_increment` DECIMAL(18, 3),
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_analog_input_objects`
@@ -74,7 +75,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_analog_output_objects` (
   If Present_Value has taken on the value of Relinquish_Default, this property shall have the value
   Null.',
   `cov_increment` DECIMAL(18, 3),
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_analog_output_objects`
@@ -106,7 +108,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_analog_value_objects` (
   `out_of_service` BOOLEAN NOT NULL,
   `units` VARCHAR(255)  NOT NULL,
   `cov_increment` DECIMAL(18, 3),
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_analog_value_objects`
@@ -145,7 +148,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_binary_input_objects` (
   FALSE. If the Polarity property is REVERSE, then the ACTIVE state of the Present_Value
   property is the INACTIVE or OFF state of the physical Input as long as Out_Of_Service is
   FALSE.',
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_binary_input_objects`
@@ -190,7 +194,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_binary_output_objects` (
   index of the entry in the Priority_Array from which the Present_Value\'s value has been taken.
   If Present_Value has taken on the value of Relinquish_Default, this property shall have the value
   Null.',
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_binary_output_objects`
@@ -222,7 +227,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_binary_value_objects` (
   `event_state` VARCHAR(32)  NOT NULL,
   `out_of_service` BOOLEAN NOT NULL COMMENT 'This property is an indication whether
   (TRUE) or not (FALSE) the physical input that the object represents is not in service.',
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_binary_value_objects`
@@ -270,7 +276,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_multi_state_input_objects` (
   interpreted as an integer, serves as an index into the array. If the size of this array is changed, the
   Number_Of_States property shall also be changed to the same value.
   NOTE: USE SEMICOLON ; TO SPLIT STRING OR LEFT IT NULL',
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_multi_state_input_objects`
@@ -324,7 +331,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_multi_state_output_objects` (
   index of the entry in the Priority_Array from which the Present_Value\'s value has been taken.
   If Present_Value has taken on the value of Relinquish_Default, this property shall have the value
   Null.',
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_multi_state_output_objects`
@@ -375,7 +383,8 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_multi_state_value_objects` (
   interpreted as an integer, serves as an index into the array. If the size of this array is changed, the
   Number_Of_States property shall also be changed to the same value.
   NOTE: USE SEMICOLON ; TO SPLIT STRING OR LEFT IT NULL ',
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_object_identifier` (`object_identifier`));
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Example Data for table `xbacnet`.`tbl_multi_state_value_objects`
@@ -451,6 +460,6 @@ USE `xbacnet`;
 INSERT INTO `xbacnet`.`tbl_versions`
 (`id`, `version`, `release_date`)
 VALUES
-(1, '1.0.0', '2024-12-08');
+(1, '2.0.0', '2026-11-26');
 
 COMMIT;

@@ -1,4 +1,4 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
 <h4 align="center">Terbitkan sebarang data sebagai BACnet</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
@@ -99,13 +99,13 @@ xBACnet kini merangkumi antara muka pengurusan web moden untuk memudahkan konfig
 
 ### Ciri-ciri
 
-#### 🔐 Pengesahan Pengguna
+#### Pengesahan Pengguna
 - Sistem log masuk selamat dengan kawalan akses berasaskan peranan
 - Kredensial lalai: `administrator` / `!BACnetPro1`
 
 ![Halaman Log Masuk](images/login.png)
 
-#### 📊 Papan Pemuka
+#### Papan Pemuka
 - Gambaran keseluruhan sistem dengan statistik masa nyata
 - Carta interaktif menunjukkan taburan objek
 - Pemantauan status sistem
@@ -113,7 +113,7 @@ xBACnet kini merangkumi antara muka pengurusan web moden untuk memudahkan konfig
 
 ![Papan Pemuka](images/dashboard.png)
 
-#### 🏗️ Pengurusan Objek BACnet
+#### Pengurusan Objek BACnet
 Operasi CRUD lengkap untuk semua jenis objek BACnet:
 
 **Objek Analog**
@@ -178,3 +178,12 @@ Operasi CRUD lengkap untuk semua jenis objek BACnet:
 ## Kumpulan WeChat
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+
+## 🔖 Cadangan
+
+- 👉 [MyEMS](https://github.com/myems/myems) ialah sistem pengurusan tenaga sumber terbuka yang terkemuka dalam industri. Ia mematuhi ISO 50001 (GB/T 23331-2020) dan dibina untuk bangunan, kilang, pusat beli-belah, hospital, kampus serta pusat tenaga dan karbon. Ia mengumpul, menganalisis dan melaporkan elektrik, air, gas, penyejukan, pemanasan dan pelepasan karbon. Edisi komuniti komited untuk kekal sumber terbuka. MyEMS juga boleh memperoleh data tenaga daripada peranti BACnet yang anda layari di sini.
+
+[Laman web myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: Pelayar rangkaian BACnet/IP yang ditulis dalam TypeScript. Tindanan protokol dilaksanakan sepenuhnya mengikut piawaian ASHRAE 135 untuk peralatan automasi bangunan, dan menyokong operasi harian seperti penemuan, pembacaan, penulisan, pemantauan, peristiwa, jadual serta sandaran dan pemulihan. [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

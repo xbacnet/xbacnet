@@ -6,7 +6,7 @@
     </el-aside>
     
     <!-- Main Content -->
-    <el-container>
+    <el-container class="content-shell">
       <!-- Header -->
       <el-header class="header">
         <Header />
@@ -37,6 +37,14 @@ const sidebarWidth = computed(() => {
 .layout {
   height: 100vh;
   display: flex;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.content-shell {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .sidebar {
@@ -58,7 +66,8 @@ const sidebarWidth = computed(() => {
 .main-content {
   background-color: var(--main-bg);
   padding: 20px;
-  overflow-y: auto;
-  min-height: calc(100vh - 60px);
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
 }
 </style>

@@ -1,4 +1,4 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v1.0.0</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">xBACnet v2.0.0</h1>
 <h4 align="center">किसी भी डेटा को BACnet के रूप में प्रकाशित करें</h4>
 
 [简体中文](./README_CN.md) | [English](./README.md) | [Français](./README_FR.md) | [Español](./README_ES.md) | [Русский](./README_RU.md) | [Português](./README_PT.md) | [हिन्दी](./README_HI.md) | [Bahasa Indonesia](./README_ID.md) | [Bahasa Melayu](./README_MS.md) | [Tiếng Việt](./README_VI.md) | [Türkçe](./README_TR.md) | [العربية](./README_AR.md)
@@ -99,13 +99,13 @@ xBACnet अब BACnet ऑब्जेक्ट्स के आसान कॉ�
 
 ### सुविधाएं
 
-#### 🔐 उपयोगकर्ता प्रमाणीकरण
+#### उपयोगकर्ता प्रमाणीकरण
 - भूमिका-आधारित पहुंच नियंत्रण के साथ सुरक्षित लॉगिन सिस्टम
 - डिफ़ॉल्ट क्रेडेंशियल: `administrator` / `!BACnetPro1`
 
 ![लॉगिन पेज](images/login.png)
 
-#### 📊 डैशबोर्ड
+#### डैशबोर्ड
 - वास्तविक समय सांख्यिकी के साथ सिस्टम अवलोकन
 - ऑब्जेक्ट वितरण दिखाने वाले इंटरैक्टिव चार्ट
 - सिस्टम स्थिति मॉनिटरिंग
@@ -113,7 +113,7 @@ xBACnet अब BACnet ऑब्जेक्ट्स के आसान कॉ�
 
 ![डैशबोर्ड](images/dashboard.png)
 
-#### 🏗️ BACnet ऑब्जेक्ट प्रबंधन
+#### BACnet ऑब्जेक्ट प्रबंधन
 सभी BACnet ऑब्जेक्ट प्रकारों के लिए पूर्ण CRUD संचालन:
 
 **एनालॉग ऑब्जेक्ट्स**
@@ -178,3 +178,12 @@ xBACnet अब BACnet ऑब्जेक्ट्स के आसान कॉ�
 ## WeChat समूह
 
 ![WeChat Group](qr_code_wechat_group.png)
+
+
+## 🔖 अनुशंसाएँ
+
+- 👉 [MyEMS](https://github.com/myems/myems) उद्योग में अग्रणी ओपन-सोर्स ऊर्जा प्रबंधन प्रणाली है। यह ISO 50001 (GB/T 23331-2020) का अनुसरण करती है और इमारतों, कारखानों, मॉल, अस्पतालों, परिसरों तथा ऊर्जा-कार्बन केंद्रों के लिए बनाई गई है। यह बिजली, पानी, गैस, शीतलन, ताप और कार्बन उत्सर्जन का संग्रह, विश्लेषण और रिपोर्ट करती है। सामुदायिक संस्करण ओपन सोर्स बने रहने के लिए प्रतिबद्ध है। MyEMS उन BACnet उपकरणों से भी ऊर्जा डेटा प्राप्त कर सकता है जिन्हें आप यहाँ देखते हैं।
+
+[वेबसाइट myems.cn](https://myems.cn) · [GitHub](https://github.com/myems/myems) · [Gitee](https://gitee.com/myems/myems)
+
+- 👉 MyBACnet: TypeScript में लिखा एक BACnet/IP नेटवर्क ब्राउज़र। प्रोटोकॉल स्टैक ASHRAE 135 मानक के अनुसार पूरी तरह लागू किया गया है, भवन स्वचालन उपकरणों के लिए है, और खोज, पढ़ना, लिखना, निगरानी, घटनाएँ, अनुसूची तथा बैकअप और पुनर्स्थापना जैसे दैनिक संचालन का समर्थन करता है। [https://gitee.com/mybacnet/mybacnet](https://gitee.com/mybacnet/mybacnet)

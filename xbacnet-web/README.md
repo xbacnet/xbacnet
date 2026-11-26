@@ -4,19 +4,19 @@ A modern Vue3-based web interface for managing XBACnet BACnet objects and system
 
 ## Features
 
-- 🎨 **Modern UI**: Built with Vue 3, Element Plus, and responsive design
-- 🔐 **User Authentication**: Login/logout with role-based access control
-- 📊 **Dashboard**: System overview with statistics and charts
-- 🏗️ **BACnet Object Management**: Full CRUD operations for all BACnet object types
-- 👥 **User Management**: Create, edit, and manage system users
-- 🌙 **Dark/Light Theme**: Toggle between themes
-- 📱 **Responsive Design**: Works on desktop, tablet, and mobile devices
-- 🔄 **Real-time Updates**: Live data refresh and status monitoring
+- **Modern UI**: Built with Vue 3, Element Plus, and responsive design
+- **User Authentication**: Login/logout with role-based access control
+- **Dashboard**: System overview with statistics and charts
+- **BACnet Object Management**: Full CRUD operations for all BACnet object types
+- **User Management**: Create, edit, and manage system users
+- **Dark/Light Theme**: Toggle between themes
+- **Responsive Design**: Works on desktop, tablet, and mobile devices
+- **Real-time Updates**: Live data refresh and status monitoring
 
 ## Supported BACnet Object Types
 
 - **Analog Objects**: Input, Output, Value
-- **Binary Objects**: Input, Output, Value  
+- **Binary Objects**: Input, Output, Value
 - **Multi-state Objects**: Input, Output, Value
 - **User Management**: Authentication and authorization
 
@@ -31,7 +31,7 @@ A modern Vue3-based web interface for managing XBACnet BACnet objects and system
 
 ## Prerequisites
 
-- Node.js 16+ 
+- Node.js 16+
 - npm or yarn
 - XBACnet API server running on port 8000
 
@@ -88,23 +88,6 @@ The development server is configured to proxy API requests to the XBACnet API se
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
 - `npm run format` - Format code with Prettier
-
-## Project Structure
-
-```
-src/
-├── components/          # Reusable Vue components
-│   └── layout/         # Layout components (Header, Sidebar, etc.)
-├── views/              # Page components
-│   ├── auth/          # Authentication pages
-│   ├── objects/       # BACnet object management pages
-│   └── users/         # User management pages
-├── stores/            # Pinia stores for state management
-├── services/          # API services and HTTP clients
-├── router/            # Vue Router configuration
-├── assets/            # Static assets (images, styles)
-└── utils/             # Utility functions
-```
 
 ## Usage
 
@@ -193,13 +176,13 @@ docker run -p 3000:80 xbacnet-web
 server {
     listen 80;
     server_name your-domain.com;
-    
+
     location / {
         root /usr/share/nginx/html;
         index index.html;
         try_files $uri $uri/ /index.html;
     }
-    
+
     location /api {
         proxy_pass http://localhost:8000;
         proxy_set_header Host $host;
@@ -233,14 +216,3 @@ For support and questions:
 - Create an issue on GitHub
 - Check the documentation
 - Contact the development team
-
-## Changelog
-
-### v1.0.0
-- Initial release
-- Vue 3 + Element Plus interface
-- BACnet object management
-- User authentication
-- Dashboard with statistics
-- Responsive design
-- Dark/light theme support

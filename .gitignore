@@ -137,4 +137,26 @@ dmypy.json
 # Cython debug symbols
 cython_debug/
 
+# Editors
 .idea
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Frontend
+node_modules/
+.vite/
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
