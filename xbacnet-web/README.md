@@ -95,7 +95,7 @@ The development server is configured to proxy API requests to the XBACnet API se
 
 1. **Login**: Use the default credentials or create a new user
    - Username: `administrator`
-   - Password: `!BACnetPro1`
+   - Password: `!xBACnet1`
 
 2. **User Management**: Admin users can create, edit, and delete users
 

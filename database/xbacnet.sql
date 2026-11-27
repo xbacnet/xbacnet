@@ -431,13 +431,13 @@ CREATE TABLE IF NOT EXISTS `xbacnet`.`tbl_users` (
 START TRANSACTION;
 USE `xbacnet`;
 -- default username: administrator
--- default password: !BACnetPro1
+-- default password: !xBACnet1
 INSERT INTO `xbacnet`.`tbl_users`(`id`, `name`, `uuid`, `display_name`, `email`, `salt`,
   `password`, `is_admin`)
 VALUES
 (1, 'administrator', '19957e99-e5ae-445b-bfbb-d3f8219a8715', 'Administrator',
    'administrator@xbacnet.com', 'a24ccbf2ff5cbb57f5f20527c05e2d6a',
-   'bfa6b9744af645863bb2abd6c9865d0896ad828b23d1ec070b2ed6e96f02d6e8ebc06a18b43c1e0e4e97b9b2d636f8d56134dcbfecde0d8b6258bea5690a0b00', 1);
+   '977a1a95280a31121faec179c95b6efabaac78d35eb98cc60e03e9c242cd24b04d8a6d116bfdd4c4c4f39f6a0d453d1ef932496affd4dcdf1d6a261a63ff9b2c', 1);
 COMMIT;
 
 -- ---------------------------------------------------------------------------------------------------------------------

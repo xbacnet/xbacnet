@@ -105,7 +105,7 @@ start_dev_server() {
     print_success "XBACnet Web Interface will be available at: http://localhost:3000"
     print_status "Default login credentials:"
     print_status "  Username: administrator"
-    print_status "  Password: !BACnetPro1"
+    print_status "  Password: !xBACnet1"
     echo
     
     npm run dev

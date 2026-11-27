@@ -3,48 +3,99 @@
  * Main SCSS styles
  */
 
-// Variables
+// Industrial palette, shared with the login page.
 :root {
-  --primary-color: #409eff;
-  --success-color: #67c23a;
-  --warning-color: #e6a23c;
-  --danger-color: #f56c6c;
-  --info-color: #909399;
-  
-  --sidebar-bg: #304156;
-  --sidebar-text: #bfcbd9;
-  --sidebar-active: #409eff;
-  
-  --header-bg: #fff;
-  --header-text: #303133;
-  
-  --main-bg: #f5f5f5;
-  --card-bg: #fff;
-  
-  --border-color: #e4e7ed;
-  --text-primary: #303133;
-  --text-regular: #606266;
-  --text-secondary: #909399;
-  --text-placeholder: #c0c4cc;
+  --primary-color: #c8922a;
+  --success-color: #7d9a6a;
+  --warning-color: #c8922a;
+  --danger-color: #b85c4a;
+  --info-color: #8b939c;
+
+  --sidebar-bg: #1b1e22;
+  --sidebar-text: #c5c9ce;
+  --sidebar-active: #c8922a;
+
+  --header-bg: #22262b;
+  --header-text: #e6e8eb;
+
+  --main-bg: #1b1e22;
+  --card-bg: #262a2f;
+
+  --border-color: #3e444c;
+  --text-primary: #e6e8eb;
+  --text-regular: #c5c9ce;
+  --text-secondary: #9aa1a9;
+  --text-placeholder: #6e767e;
+
+  --el-color-primary: #c8922a;
+  --el-color-primary-light-3: #d7a84a;
+  --el-color-primary-light-5: #e0bc74;
+  --el-color-primary-light-7: #ead4a4;
+  --el-color-primary-light-8: #f0e0be;
+  --el-color-primary-light-9: #f7edd9;
+  --el-color-primary-dark-2: #a07522;
+  --el-color-success: #7d9a6a;
+  --el-color-warning: #c8922a;
+  --el-color-danger: #b85c4a;
+  --el-color-error: #b85c4a;
+  --el-color-info: #8b939c;
+
+  --el-bg-color: #262a2f;
+  --el-bg-color-page: #1b1e22;
+  --el-bg-color-overlay: #2c3136;
+  --el-text-color-primary: #e6e8eb;
+  --el-text-color-regular: #c5c9ce;
+  --el-text-color-secondary: #9aa1a9;
+  --el-text-color-placeholder: #6e767e;
+  --el-text-color-disabled: #6e767e;
+  --el-border-color: #3e444c;
+  --el-border-color-light: #3e444c;
+  --el-border-color-lighter: #343a40;
+  --el-border-color-extra-light: #2e3338;
+  --el-border-color-dark: #5a626b;
+  --el-border-color-darker: #6e767e;
+  --el-fill-color: #2c3136;
+  --el-fill-color-light: #2a2e33;
+  --el-fill-color-lighter: #24282c;
+  --el-fill-color-extra-light: #22262b;
+  --el-fill-color-blank: #1b1e22;
+  --el-fill-color-dark: #1b1e22;
+  --el-mask-color: rgba(0, 0, 0, 0.62);
+  --el-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --el-box-shadow-light: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --el-border-radius-base: 2px;
+  --el-border-radius-small: 2px;
+  --el-border-radius-round: 2px;
+  --el-disabled-bg-color: #2a2e33;
+  --el-disabled-text-color: #6e767e;
+  --el-disabled-border-color: #3e444c;
 }
 
-// Dark theme
+// A slightly deeper cabinet tone. The accent stays the same.
 [data-theme="dark"] {
-  --sidebar-bg: #1f2937;
-  --sidebar-text: #9ca3af;
-  --sidebar-active: #60a5fa;
-  
-  --header-bg: #374151;
-  --header-text: #f9fafb;
-  
-  --main-bg: #111827;
-  --card-bg: #1f2937;
-  
-  --border-color: #4b5563;
-  --text-primary: #f9fafb;
-  --text-regular: #d1d5db;
-  --text-secondary: #9ca3af;
-  --text-placeholder: #6b7280;
+  --sidebar-bg: #121417;
+  --sidebar-text: #c5c9ce;
+  --sidebar-active: #c8922a;
+
+  --header-bg: #181b1f;
+  --header-text: #e6e8eb;
+
+  --main-bg: #121417;
+  --card-bg: #1c2024;
+
+  --border-color: #343a40;
+  --text-primary: #e6e8eb;
+  --text-regular: #c5c9ce;
+  --text-secondary: #9aa1a9;
+  --text-placeholder: #6e767e;
+
+  --el-bg-color: #1c2024;
+  --el-bg-color-page: #121417;
+  --el-bg-color-overlay: #24282c;
+  --el-fill-color: #24282c;
+  --el-fill-color-light: #202428;
+  --el-fill-color-lighter: #1c2024;
+  --el-fill-color-blank: #121417;
 }
 
 // Global styles
@@ -84,7 +135,6 @@ html, body {
   padding: 0;
   height: 60px;
   line-height: 60px;
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
 }
 
 .main-content {
@@ -114,8 +164,8 @@ html, body {
 // Card styles
 .content-card {
   background-color: var(--card-bg);
-  border-radius: 8px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
   padding: 20px;
   margin-bottom: 20px;
 }
@@ -163,7 +213,7 @@ html, body {
   margin-bottom: 20px;
   
   .el-button {
-    border-radius: 6px;
+    border-radius: 2px;
   }
 }
 
@@ -267,6 +317,38 @@ html, body {
 
 .p-20 {
   padding: 20px;
+}
+
+.el-button--primary {
+  --el-button-text-color: #1b1e22;
+  --el-button-hover-text-color: #1b1e22;
+  --el-button-active-text-color: #1b1e22;
+  --el-button-disabled-text-color: #3e444c;
+}
+
+.el-card {
+  border-radius: 2px;
+  --el-card-bg-color: var(--card-bg);
+  --el-card-border-color: var(--border-color);
+}
+
+.el-table {
+  --el-table-bg-color: var(--card-bg);
+  --el-table-tr-bg-color: var(--card-bg);
+  --el-table-header-bg-color: #22262b;
+  --el-table-header-text-color: var(--text-secondary);
+  --el-table-text-color: var(--text-regular);
+  --el-table-border-color: var(--border-color);
+  --el-table-row-hover-bg-color: #2e3338;
+  --el-table-current-row-bg-color: #2e3338;
+}
+
+.el-dialog,
+.el-message-box {
+  --el-dialog-bg-color: #262a2f;
+  --el-messagebox-content-color: var(--text-regular);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
 }
 
 // Loading overlay

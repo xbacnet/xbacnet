@@ -84,23 +84,23 @@
           <el-input 
             v-model="formData.name" 
             :disabled="isEdit"
-            placeholder="Enter username"
+            :placeholder="$t('users.enterUsername')"
           />
         </el-form-item>
         
         <el-form-item :label="$t('users.displayName')" prop="display_name">
-          <el-input v-model="formData.display_name" placeholder="Enter display name" />
+          <el-input v-model="formData.display_name" :placeholder="$t('users.enterDisplayName')" />
         </el-form-item>
         
         <el-form-item :label="$t('users.email')" prop="email">
-          <el-input v-model="formData.email" type="email" placeholder="Enter email address" />
+          <el-input v-model="formData.email" type="email" :placeholder="$t('users.enterEmail')" />
         </el-form-item>
         
         <el-form-item :label="$t('users.password')" prop="password" v-if="!isEdit">
           <el-input 
             v-model="formData.password" 
             type="password" 
-            placeholder="Enter password"
+            :placeholder="$t('users.enterPassword')"
             show-password
           />
         </el-form-item>
@@ -109,7 +109,7 @@
           <el-input 
             v-model="formData.new_password" 
             type="password" 
-            placeholder="Leave empty to keep current password"
+            :placeholder="$t('users.keepPassword')"
             show-password
           />
         </el-form-item>
@@ -120,9 +120,9 @@
       </el-form>
       
       <template #footer>
-        <el-button @click="dialogVisible = false">Cancel</el-button>
+        <el-button @click="dialogVisible = false">{{ $t('common.cancel') }}</el-button>
         <el-button type="primary" @click="submitForm" :loading="submitting">
-          {{ isEdit ? 'Update' : 'Create' }}
+          {{ isEdit ? $t('common.update') : $t('common.create') }}
         </el-button>
       </template>
     </el-dialog>
@@ -131,8 +131,11 @@
 
 <script setup>
 import { ref, reactive, onMounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { apiService } from '@/services/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
+
+const { t } = useI18n()
 
 // Reactive data
 const loading = ref(false)
@@ -144,6 +147,7 @@ const pageSize = ref(20)
 const total = ref(0)
 const tableData = ref([])
 const formRef = ref()
+const editingId = ref(null)
 
 // Form data
 const formData = reactive({
@@ -156,28 +160,33 @@ const formData = reactive({
 })
 
 // Form validation rules
-const formRules = {
-  name: [
-    { required: true, message: 'Please enter username', trigger: 'blur' },
-    { min: 3, max: 128, message: 'Username must be between 3 and 128 characters', trigger: 'blur' }
-  ],
-  display_name: [
-    { required: true, message: 'Please enter display name', trigger: 'blur' },
-    { min: 1, max: 128, message: 'Display name must be between 1 and 128 characters', trigger: 'blur' }
-  ],
-  email: [
-    { required: true, message: 'Please enter email address', trigger: 'blur' },
-    { type: 'email', message: 'Please enter a valid email address', trigger: 'blur' }
-  ],
-  password: [
-    { required: true, message: 'Please enter password', trigger: 'blur' },
-    { min: 6, max: 128, message: 'Password must be between 6 and 128 characters', trigger: 'blur' }
-  ]
-}
+const formRules = computed(() => {
+  const rules = {
+    name: [
+      { required: true, message: t('users.usernameRequired'), trigger: 'blur' },
+      { min: 3, max: 128, message: t('users.usernameLength'), trigger: 'blur' }
+    ],
+    display_name: [
+      { required: true, message: t('users.displayNameRequired'), trigger: 'blur' },
+      { min: 1, max: 128, message: t('users.displayNameLength'), trigger: 'blur' }
+    ],
+    email: [
+      { required: true, message: t('users.emailRequired'), trigger: 'blur' },
+      { type: 'email', message: t('users.emailInvalid'), trigger: 'blur' }
+    ]
+  }
+  if (!isEdit.value) {
+    rules.password = [
+      { required: true, message: t('users.passwordRequired'), trigger: 'blur' },
+      { min: 6, max: 128, message: t('users.passwordLength'), trigger: 'blur' }
+    ]
+  }
+  return rules
+})
 
 // Computed
 const dialogTitle = computed(() => {
-  return isEdit.value ? 'Edit User' : 'Create User'
+  return isEdit.value ? t('users.edit') : t('users.add')
 })
 
 // Methods
@@ -193,7 +202,7 @@ async function loadData() {
     total.value = response.pagination.total
   } catch (error) {
     console.error('Failed to load users:', error)
-    ElMessage.error('Failed to load users')
+    ElMessage.error(t('messages.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -201,12 +210,14 @@ async function loadData() {
 
 function showCreateDialog() {
   isEdit.value = false
+  editingId.value = null
   resetForm()
   dialogVisible.value = true
 }
 
 function editUser(row) {
   isEdit.value = true
+  editingId.value = row.id
   Object.assign(formData, {
     name: row.name,
     display_name: row.display_name,
@@ -221,22 +232,22 @@ function editUser(row) {
 async function deleteUser(row) {
   try {
     await ElMessageBox.confirm(
-      `Are you sure you want to delete user "${row.display_name}"?`,
-      'Confirm Delete',
+      t('users.confirmDeleteNamed', { name: row.display_name }),
+      t('users.confirmDeleteTitle'),
       {
-        confirmButtonText: 'Delete',
-        cancelButtonText: 'Cancel',
+        confirmButtonText: t('common.delete'),
+        cancelButtonText: t('common.cancel'),
         type: 'warning'
       }
     )
     
     await apiService.deleteUser(row.id)
-    ElMessage.success('User deleted successfully')
+    ElMessage.success(t('messages.deleteSuccess'))
     loadData()
   } catch (error) {
     if (error !== 'cancel') {
       console.error('Failed to delete user:', error)
-      ElMessage.error('Failed to delete user')
+      ElMessage.error(t('messages.deleteFailed'))
     }
   }
 }
@@ -262,18 +273,18 @@ async function submitForm() {
         delete submitData.new_password
       }
       
-      await apiService.updateUser(formData.id, submitData)
-      ElMessage.success('User updated successfully')
+      await apiService.updateUser(editingId.value, submitData)
+      ElMessage.success(t('messages.saveSuccess'))
     } else {
       await apiService.createUser(submitData)
-      ElMessage.success('User created successfully')
+      ElMessage.success(t('messages.saveSuccess'))
     }
     
     dialogVisible.value = false
     loadData()
   } catch (error) {
     console.error('Failed to save user:', error)
-    ElMessage.error('Failed to save user')
+    ElMessage.error(t('messages.saveFailed'))
   } finally {
     submitting.value = false
   }
@@ -292,6 +303,7 @@ function resetForm() {
     new_password: '',
     is_admin: false
   })
+  editingId.value = null
 }
 
 function handleSizeChange(newSize) {

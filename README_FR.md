@@ -101,7 +101,7 @@ xBACnet inclut maintenant une interface de gestion web moderne pour faciliter la
 
 #### Authentification Utilisateur
 - Système de connexion sécurisé avec contrôle d'accès basé sur les rôles
-- Identifiants par défaut : `administrator` / `!BACnetPro1`
+- Identifiants par défaut : `administrator` / `!xBACnet1`
 
 ![Page de Connexion](images/login.png)
 
@@ -167,7 +167,7 @@ Opérations CRUD complètes pour tous les types d'objets BACnet :
 
 3. **Accéder à l'Interface**
    - Ouvrir le navigateur sur `http://localhost:3000`
-   - Se connecter avec : `administrator` / `!BACnetPro1`
+   - Se connecter avec : `administrator` / `!xBACnet1`
 
 ### Stack Technologique
 - **Frontend** : Vue 3 + Element Plus + ECharts

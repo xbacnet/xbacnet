@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "XBACnet Web-Verwaltung",
-    "description": "XBACnet Web-Verwaltungsschnittstelle für BACnet-Objekte"
+    "title": "xBACnet Web-Verwaltung",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "Anmelden",
@@ -9,8 +9,7 @@
     "username": "Benutzername",
     "password": "Passwort",
     "loginSuccess": "Anmeldung erfolgreich",
-    "loginFailed": "Anmeldung fehlgeschlagen",
-    "defaultCredentials": "Standard-Anmeldedaten: administrator / !BACnetPro1"
+    "loginFailed": "Anmeldung fehlgeschlagen"
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -73,7 +72,7 @@
     "success": "Erfolg"
   },
   "dashboard": {
-    "welcome": "Willkommen bei XBACnet Web-Verwaltung",
+    "welcome": "Willkommen bei xBACnet Web-Verwaltung",
     "overview": "Systemübersicht",
     "totalDevices": "Geräte gesamt",
     "activeDevices": "Aktive Geräte",

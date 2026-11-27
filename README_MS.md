@@ -101,7 +101,7 @@ xBACnet kini merangkumi antara muka pengurusan web moden untuk memudahkan konfig
 
 #### Pengesahan Pengguna
 - Sistem log masuk selamat dengan kawalan akses berasaskan peranan
-- Kredensial lalai: `administrator` / `!BACnetPro1`
+- Kredensial lalai: `administrator` / `!xBACnet1`
 
 ![Halaman Log Masuk](images/login.png)
 
@@ -167,7 +167,7 @@ Operasi CRUD lengkap untuk semua jenis objek BACnet:
 
 3. **Akses Antara Muka**
    - Buka pelayar ke `http://localhost:3000`
-   - Log masuk dengan: `administrator` / `!BACnetPro1`
+   - Log masuk dengan: `administrator` / `!xBACnet1`
 
 ### Stack Teknologi
 - **Frontend**: Vue 3 + Element Plus + ECharts

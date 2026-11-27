@@ -101,7 +101,7 @@ xBACnet agora inclui uma interface de gerenciamento web moderna para facilitar a
 
 #### Autenticação de Usuário
 - Sistema de login seguro com controle de acesso baseado em funções
-- Credenciais padrão: `administrator` / `!BACnetPro1`
+- Credenciais padrão: `administrator` / `!xBACnet1`
 
 ![Página de Login](images/login.png)
 
@@ -167,7 +167,7 @@ Operações CRUD completas para todos os tipos de objetos BACnet:
 
 3. **Acessar a Interface**
    - Abrir navegador em `http://localhost:3000`
-   - Fazer login com: `administrator` / `!BACnetPro1`
+   - Fazer login com: `administrator` / `!xBACnet1`
 
 ### Stack Tecnológico
 - **Frontend**: Vue 3 + Element Plus + ECharts

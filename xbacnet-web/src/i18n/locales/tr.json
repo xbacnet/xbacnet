@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "XBACnet Web Yönetimi",
-    "description": "BACnet Nesneleri için XBACnet Web Yönetim Arayüzü"
+    "title": "xBACnet Web Yönetimi",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "Giriş Yap",
@@ -9,8 +9,7 @@
     "username": "Kullanıcı Adı",
     "password": "Şifre",
     "loginSuccess": "Giriş başarılı",
-    "loginFailed": "Giriş başarısız",
-    "defaultCredentials": "Varsayılan kimlik bilgileri: administrator / !BACnetPro1"
+    "loginFailed": "Giriş başarısız"
   },
   "navigation": {
     "dashboard": "Kontrol Paneli",
@@ -73,7 +72,7 @@
     "success": "Başarılı"
   },
   "dashboard": {
-    "welcome": "XBACnet Web Yönetimine Hoş Geldiniz",
+    "welcome": "xBACnet Web Yönetimine Hoş Geldiniz",
     "overview": "Sistem Genel Bakışı",
     "totalDevices": "Toplam Cihaz",
     "activeDevices": "Aktif Cihazlar",

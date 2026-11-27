@@ -76,17 +76,15 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 3px;
+  background: #1b1e22;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 3px;
+  background: #4a515a;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
+  background: #6e767e;
 }
 
 // Login layout styles
@@ -96,6 +94,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-color: #1b1e22;
+  background-image: linear-gradient(90deg, #c8922a 0 6px, transparent 6px);
 }
 </style>

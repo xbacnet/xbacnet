@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "XBACnet वेब प्रबंधन",
-    "description": "BACnet ऑब्जेक्ट्स के लिए XBACnet वेब प्रबंधन इंटरफेस"
+    "title": "xBACnet वेब प्रबंधन",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "लॉगिन",
@@ -9,8 +9,7 @@
     "username": "उपयोगकर्ता नाम",
     "password": "पासवर्ड",
     "loginSuccess": "लॉगिन सफल",
-    "loginFailed": "लॉगिन असफल",
-    "defaultCredentials": "डिफ़ॉल्ट क्रेडेंशियल्स: administrator / !BACnetPro1"
+    "loginFailed": "लॉगिन असफल"
   },
   "navigation": {
     "dashboard": "डैशबोर्ड",
@@ -73,7 +72,7 @@
     "success": "सफलता"
   },
   "dashboard": {
-    "welcome": "XBACnet वेब प्रबंधन में आपका स्वागत है",
+    "welcome": "xBACnet वेब प्रबंधन में आपका स्वागत है",
     "overview": "सिस्टम अवलोकन",
     "totalDevices": "कुल डिवाइस",
     "activeDevices": "सक्रिय डिवाइस",

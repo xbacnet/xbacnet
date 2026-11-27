@@ -101,7 +101,7 @@ xBACnet अब BACnet ऑब्जेक्ट्स के आसान कॉ�
 
 #### उपयोगकर्ता प्रमाणीकरण
 - भूमिका-आधारित पहुंच नियंत्रण के साथ सुरक्षित लॉगिन सिस्टम
-- डिफ़ॉल्ट क्रेडेंशियल: `administrator` / `!BACnetPro1`
+- डिफ़ॉल्ट क्रेडेंशियल: `administrator` / `!xBACnet1`
 
 ![लॉगिन पेज](images/login.png)
 
@@ -167,7 +167,7 @@ xBACnet अब BACnet ऑब्जेक्ट्स के आसान कॉ�
 
 3. **इंटरफ़ेस तक पहुंचें**
    - ब्राउज़र में `http://localhost:3000` खोलें
-   - लॉगिन करें: `administrator` / `!BACnetPro1`
+   - लॉगिन करें: `administrator` / `!xBACnet1`
 
 ### तकनीकी स्टैक
 - **फ्रंटएंड**: Vue 3 + Element Plus + ECharts

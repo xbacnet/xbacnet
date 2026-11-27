@@ -2,9 +2,9 @@
   <div class="sidebar-container">
     <!-- Logo -->
     <div class="logo">
-      <img src="/logo.svg" alt="XBACnet" class="logo-image" v-if="!isCollapsed" />
+      <img src="/logo.svg" alt="xBACnet" class="logo-image" v-if="!isCollapsed" />
       <el-icon class="logo-icon" :size="32" v-else><Setting /></el-icon>
-      <span v-if="!isCollapsed" class="logo-text">XBACnet</span>
+      <span v-if="!isCollapsed" class="logo-text">xBACnet</span>
     </div>
 
     <!-- Navigation Menu -->
@@ -155,8 +155,9 @@ const activeMenu = computed(() => route.path)
     }
 
     &.is-active {
-      background-color: var(--sidebar-active);
-      color: #fff;
+      background-color: rgba(200, 146, 42, 0.14);
+      color: #e6c27a;
+      box-shadow: inset 3px 0 0 #c8922a;
     }
   }
 

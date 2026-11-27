@@ -23,12 +23,31 @@ class TestXBACnetAPI:
     @pytest.fixture
     def client(self):
         """
-        Create a test client for the API.
+        Create a test client that is logged in as the default administrator.
 
-        Returns:
-            falcon.testing.TestClient: Test client instance
+        Protected routes require the bearer token issued by POST /api/login.
         """
-        return testing.TestClient(app)
+        raw = testing.TestClient(app)
+        login = raw.simulate_post(
+            '/api/login',
+            body=json.dumps({'name': 'administrator', 'password': '!xBACnet1'}),
+            headers={'Content-Type': 'application/json'}
+        )
+        assert login.status_code == 200, login.content
+        token = json.loads(login.content)['token']
+
+        for method_name in ('simulate_get', 'simulate_post', 'simulate_put', 'simulate_delete'):
+            original = getattr(raw, method_name)
+
+            def wrapped(path, *args, original=original, **kwargs):
+                headers = dict(kwargs.pop('headers', None) or {})
+                headers.setdefault('Authorization', f'Bearer {token}')
+                return original(path, *args, headers=headers, **kwargs)
+
+            setattr(raw, method_name, wrapped)
+
+        raw.token = token
+        return raw
 
     def test_root_endpoint(self, client):
         """Test the root endpoint returns API information."""
@@ -37,7 +56,7 @@ class TestXBACnetAPI:
 
         data = json.loads(result.content)
         assert data['name'] == 'XBACnet API'
-        assert data['version'] == '1.0.0'
+        assert data['version'] == '2.0.0'
         assert 'endpoints' in data
 
     def test_health_endpoint(self, client):
@@ -56,7 +75,50 @@ class TestXBACnetAPI:
 
         data = json.loads(result.content)
         assert 'object_counts' in data
+        assert 'status_counts' in data
+        assert set(data['status_counts']) == {'active', 'inactive', 'fault', 'maintenance'}
         assert 'timestamp' in data
+
+    def test_missing_token_is_unauthorized(self):
+        """Protected routes reject requests that do not send a bearer token."""
+        raw = testing.TestClient(app)
+        result = raw.simulate_get('/api/users')
+        assert result.status_code == 401
+
+        result = raw.simulate_get('/api/analog-inputs')
+        assert result.status_code == 401
+
+    def test_logout_accepts_token(self, client):
+        """Logout accepts the token returned by login, and that token then stops working."""
+        result = client.simulate_post(
+            '/api/logout',
+            body=json.dumps({'token': client.token}),
+            headers={'Content-Type': 'application/json'}
+        )
+        assert result.status_code == 200
+
+        raw = testing.TestClient(app)
+        result = raw.simulate_get(
+            '/api/users',
+            headers={'Authorization': f'Bearer {client.token}'}
+        )
+        assert result.status_code == 401
+
+    def test_logout_accepts_uuid(self, client):
+        """Logout accepts the user UUID returned by login."""
+        login = testing.TestClient(app).simulate_post(
+            '/api/login',
+            body=json.dumps({'name': 'administrator', 'password': '!xBACnet1'}),
+            headers={'Content-Type': 'application/json'}
+        )
+        assert login.status_code == 200
+        user = json.loads(login.content)['user']
+        result = testing.TestClient(app).simulate_post(
+            '/api/logout',
+            body=json.dumps({'uuid': user['uuid']}),
+            headers={'Content-Type': 'application/json'}
+        )
+        assert result.status_code == 200
 
     def test_analog_input_crud(self, client):
         """Test CRUD operations for analog input objects."""

@@ -101,7 +101,7 @@ xBACnet sekarang menyertakan antarmuka manajemen web modern untuk memudahkan kon
 
 #### Autentikasi Pengguna
 - Sistem login aman dengan kontrol akses berbasis peran
-- Kredensial default: `administrator` / `!BACnetPro1`
+- Kredensial default: `administrator` / `!xBACnet1`
 
 ![Halaman Login](images/login.png)
 
@@ -167,7 +167,7 @@ Operasi CRUD lengkap untuk semua jenis objek BACnet:
 
 3. **Akses Antarmuka**
    - Buka browser ke `http://localhost:3000`
-   - Login dengan: `administrator` / `!BACnetPro1`
+   - Login dengan: `administrator` / `!xBACnet1`
 
 ### Stack Teknologi
 - **Frontend**: Vue 3 + Element Plus + ECharts

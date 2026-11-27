@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "XBACnet Веб-управление",
-    "description": "Интерфейс веб-управления XBACnet для объектов BACnet"
+    "title": "xBACnet Веб-управление",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "Войти",
@@ -9,8 +9,7 @@
     "username": "Имя пользователя",
     "password": "Пароль",
     "loginSuccess": "Успешный вход",
-    "loginFailed": "Ошибка входа",
-    "defaultCredentials": "Учетные данные по умолчанию: administrator / !BACnetPro1"
+    "loginFailed": "Ошибка входа"
   },
   "navigation": {
     "dashboard": "Панель управления",
@@ -73,7 +72,7 @@
     "success": "Успех"
   },
   "dashboard": {
-    "welcome": "Добро пожаловать в веб-управление XBACnet",
+    "welcome": "Добро пожаловать в веб-управление xBACnet",
     "overview": "Обзор системы",
     "totalDevices": "Всего устройств",
     "activeDevices": "Активные устройства",

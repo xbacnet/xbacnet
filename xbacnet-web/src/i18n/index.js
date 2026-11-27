@@ -21,8 +21,8 @@ import hi from './locales/hi.json'
 import ar from './locales/ar.json'
 import ms from './locales/ms.json'
 
-// Get saved language from localStorage or default to English
-const savedLanguage = localStorage.getItem('language') || 'en'
+// Get saved language from localStorage or default to Simplified Chinese
+const savedLanguage = localStorage.getItem('language') || 'zh-CN'
 
 // Create i18n instance
 const i18n = createI18n({
@@ -52,9 +52,9 @@ export default i18n
 // Available languages configuration
 // 语言列表使用各自国家的原生文字，不进行翻译
 export const availableLanguages = [
-  { code: 'en', nativeName: 'English', flag: '🇺🇸' },
   { code: 'zh-CN', nativeName: '简体中文', flag: '🇨🇳' },
   { code: 'zh-TW', nativeName: '繁體中文', flag: '🇹🇼' },
+  { code: 'en', nativeName: 'English', flag: '🇺🇸' },
   { code: 'de', nativeName: 'Deutsch', flag: '🇩🇪' },
   { code: 'fr', nativeName: 'Français', flag: '🇫🇷' },
   { code: 'es', nativeName: 'Español', flag: '🇪🇸' },

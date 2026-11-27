@@ -15,11 +15,26 @@ import jsonschema
 import logging
 from datetime import datetime
 from typing import Dict, Any
-from models import MODELS, DuplicateIdentifier
+from models import MODELS, DuplicateIdentifier, ActivityLog, summarize_object_status
 from config import PAGINATION_CONFIG
 
 # Configure logger
 logger = logging.getLogger(__name__)
+
+activity_log = ActivityLog()
+
+
+def _actor_id(req: falcon.Request):
+    """User id attached by the auth middleware, if the request is authenticated."""
+    user = getattr(req.context, 'user', None)
+    if isinstance(user, dict):
+        return user.get('id')
+    return None
+
+
+def _record_activity(req: falcon.Request, activity_type: str, object_type: str, object_name: str = ''):
+    activity_log.write(_actor_id(req), activity_type, object_type, object_name or '')
+
 
 class BaseResource:
     """
@@ -110,6 +125,7 @@ class BaseResource:
 
             # Return created object
             result = self.model.get_by_id(object_id)
+            _record_activity(req, 'CREATE', self.model_name, (result or {}).get('object_name', ''))
             resp.media = result
             resp.status = falcon.HTTP_201
 
@@ -135,6 +151,7 @@ class BaseResource:
             if success:
                 # Return updated object
                 result = self.model.get_by_id(object_id)
+                _record_activity(req, 'UPDATE', self.model_name, (result or {}).get('object_name', ''))
                 resp.media = result
                 resp.status = falcon.HTTP_200
             else:
@@ -154,10 +171,17 @@ class BaseResource:
             object_id: Object ID to delete
         """
         try:
+            existing = self.model.get_by_id(object_id)
             # Delete object
             success = self.model.delete(object_id)
 
             if success:
+                _record_activity(
+                    req,
+                    'DELETE',
+                    self.model_name,
+                    (existing or {}).get('object_name', '')
+                )
                 resp.status = falcon.HTTP_204
             else:
                 resp.status = falcon.HTTP_404
@@ -292,6 +316,8 @@ class StatsResource:
                         result = cursor.fetchone()
                         stats[model_name] = result['count'] if result else 0
 
+                status_counts = summarize_object_status(cursor)
+
             finally:
                 if cursor:
                     cursor.close()
@@ -300,6 +326,7 @@ class StatsResource:
 
             resp.media = {
                 'object_counts': stats,
+                'status_counts': status_counts,
                 'timestamp': datetime.utcnow().isoformat()
             }
             resp.status = falcon.HTTP_200
@@ -376,6 +403,7 @@ class UserResource:
 
             # Return created user
             result = self.model.get_by_id(user_id)
+            _record_activity(req, 'CREATE', 'user', (result or {}).get('name', ''))
             resp.media = result
             resp.status = falcon.HTTP_201
 
@@ -409,6 +437,7 @@ class UserResource:
             if success:
                 # Return updated user
                 result = self.model.get_by_id(user_id)
+                _record_activity(req, 'UPDATE', 'user', (result or {}).get('name', ''))
                 resp.media = result
                 resp.status = falcon.HTTP_200
             else:
@@ -436,10 +465,12 @@ class UserResource:
             user_id: User ID to delete
         """
         try:
+            existing = self.model.get_by_id(user_id)
             # Delete user
             success = self.model.delete(user_id)
 
             if success:
+                _record_activity(req, 'DELETE', 'user', (existing or {}).get('name', ''))
                 resp.status = falcon.HTTP_204
             else:
                 resp.status = falcon.HTTP_404
@@ -481,6 +512,7 @@ class LoginResource:
 
             if user:
                 token = self.model.create_session(user['uuid'])
+                activity_log.write(user['id'], 'LOGIN', 'user', user['name'])
                 resp.media = {
                     'success': True,
                     'user': user,
@@ -541,14 +573,21 @@ class LogoutResource:
             # Validate logout data
             validated_data = self.model.validate_logout_data(data)
 
-            # Logout user
-            success = False
-            if 'user_id' in validated_data:
-                success = self.model.logout(user_id=validated_data['user_id'])
-            elif 'name' in validated_data:
-                success = self.model.logout(name=validated_data['name'])
+            # A client that only sends the login bearer token can still log out.
+            if not any(key in validated_data for key in ('token', 'uuid', 'user_id', 'name')):
+                header = req.get_header('Authorization') or ''
+                if header.lower().startswith('bearer '):
+                    validated_data['token'] = header[7:].strip()
+
+            success = self.model.logout(
+                user_id=validated_data.get('user_id'),
+                name=validated_data.get('name'),
+                token=validated_data.get('token'),
+                uuid=validated_data.get('uuid')
+            )
 
             if success:
+                resp.unset_cookie('xbacnet_token', path='/')
                 resp.media = {
                     'success': True,
                     'message': 'Logout successful'
@@ -564,7 +603,29 @@ class LogoutResource:
         except json.JSONDecodeError:
             resp.status = falcon.HTTP_400
             resp.media = {'error': 'Invalid JSON in request body'}
+        except jsonschema.ValidationError as e:
+            resp.status = falcon.HTTP_400
+            resp.media = {'error': e.message}
         except Exception as e:
             logger.error(f"Error in POST logout: {e}")
+            resp.status = falcon.HTTP_500
+            resp.media = {'error': 'Internal server error'}
+
+
+class LogsResource:
+    """Recent activity stored in tbl_logs."""
+
+    def on_get(self, req: falcon.Request, resp: falcon.Response):
+        """Return the newest activity rows."""
+        try:
+            limit = int(req.get_param('limit', default=20))
+            if limit < 1:
+                limit = 1
+            if limit > 100:
+                limit = 100
+            resp.media = {'data': activity_log.recent(limit)}
+            resp.status = falcon.HTTP_200
+        except Exception as e:
+            logger.error(f"Error in GET logs: {e}")
             resp.status = falcon.HTTP_500
             resp.media = {'error': 'Internal server error'}

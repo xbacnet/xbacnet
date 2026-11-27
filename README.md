@@ -103,7 +103,7 @@ xBACnet now includes a modern web-based management interface for easy configurat
 
 #### User Authentication
 - Secure login system with role-based access control
-- Default credentials: `administrator` / `!BACnetPro1`
+- Default credentials: `administrator` / `!xBACnet1`
 
 ![Login Page](images/login.png)
 
@@ -169,7 +169,7 @@ Complete CRUD operations for all BACnet object types:
 
 3. **Access the Interface**
    - Open browser to `http://localhost:3000`
-   - Login with: `administrator` / `!BACnetPro1`
+   - Login with: `administrator` / `!xBACnet1`
 
 ### Technology Stack
 - **Frontend**: Vue 3 + Element Plus + ECharts

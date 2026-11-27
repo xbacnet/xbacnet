@@ -48,8 +48,16 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function logout() {
     try {
-      if (user.value) {
-        await apiService.logout({ user_id: user.value.id })
+      const payload = {}
+      if (token.value) {
+        payload.token = token.value
+      } else if (user.value?.uuid) {
+        payload.uuid = user.value.uuid
+      } else if (user.value?.id) {
+        payload.user_id = user.value.id
+      }
+      if (Object.keys(payload).length) {
+        await apiService.logout(payload)
       }
     } catch (error) {
       console.error('Logout error:', error)
@@ -81,24 +89,23 @@ export const useAuthStore = defineStore('auth', () => {
     const storedToken = localStorage.getItem('token')
     const storedUser = localStorage.getItem('user')
 
-    if (storedUser) {
-      try {
-        user.value = JSON.parse(storedUser)
-      } catch (error) {
-        console.error('Error parsing stored user data:', error)
-        localStorage.removeItem('user')
-        user.value = null
-      }
-    }
-
     if (storedToken) {
       token.value = storedToken
-      isAuthenticated.value = true
-    } else if (user.value) {
+      if (storedUser) {
+        try {
+          user.value = JSON.parse(storedUser)
+        } catch (error) {
+          console.error('Error parsing stored user data:', error)
+          localStorage.removeItem('user')
+          user.value = null
+        }
+      }
       isAuthenticated.value = true
     } else {
-      isAuthenticated.value = false
+      localStorage.removeItem('user')
+      token.value = null
       user.value = null
+      isAuthenticated.value = false
     }
   }
 

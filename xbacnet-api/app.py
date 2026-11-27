@@ -37,9 +37,11 @@ from resources import (
     AnalogInputResource, AnalogOutputResource, AnalogValueResource,
     BinaryInputResource, BinaryOutputResource, BinaryValueResource,
     MultiStateInputResource, MultiStateOutputResource, MultiStateValueResource,
-    HealthResource, StatsResource, UserResource, LoginResource, LogoutResource
+    HealthResource, StatsResource, UserResource, LoginResource, LogoutResource,
+    LogsResource
 )
 from config import CORS_CONFIG, LOGGING_CONFIG
+from models import UserModel
 
 # Configure logging
 logging.basicConfig(
@@ -47,6 +49,41 @@ logging.basicConfig(
     format=LOGGING_CONFIG['format']
 )
 logger = logging.getLogger(__name__)
+
+# Routes that stay reachable without a session. Logout accepts the token itself.
+PUBLIC_PATHS = {'/', '/api/health', '/api/login', '/api/logout'}
+
+
+class AuthMiddleware:
+    """
+    Require a valid bearer token (or the login cookie) on protected routes.
+
+    Login creates a row in tbl_sessions. This middleware rejects requests that
+    do not present one of those unexpired tokens.
+    """
+
+    def process_request(self, req, resp):
+        if req.method == 'OPTIONS' or req.path in PUBLIC_PATHS:
+            return
+
+        token = None
+        header = req.get_header('Authorization') or ''
+        if header.lower().startswith('bearer '):
+            token = header[7:].strip()
+        if not token:
+            cookie = req.get_cookie_values('xbacnet_token')
+            if cookie:
+                token = cookie[0]
+
+        user = UserModel.get_user_by_token(token) if token else None
+        if not user:
+            raise falcon.HTTPUnauthorized(
+                title='Unauthorized',
+                description='Missing or invalid bearer token',
+                challenges=['Bearer']
+            )
+        req.context.user = user
+
 
 class RequireJSON:
     """
@@ -83,6 +120,7 @@ def create_app():
     app = falcon.App(
         middleware=[
             CORSMiddleware(),
+            AuthMiddleware(),
             RequireJSON()
         ]
     )
@@ -99,6 +137,7 @@ def create_app():
     multi_state_value_resource = MultiStateValueResource()
     health_resource = HealthResource()
     stats_resource = StatsResource()
+    logs_resource = LogsResource()
     user_resource = UserResource()
     login_resource = LoginResource()
     logout_resource = LogoutResource()
@@ -136,6 +175,7 @@ def create_app():
     # Add utility routes
     app.add_route('/api/health', health_resource)
     app.add_route('/api/stats', stats_resource)
+    app.add_route('/api/logs', logs_resource)
 
     # Add user management routes
     app.add_route('/api/users', user_resource)
@@ -179,6 +219,7 @@ class RootResource:
                 'users': '/api/users',
                 'login': '/api/login',
                 'logout': '/api/logout',
+                'logs': '/api/logs',
                 'health': '/api/health',
                 'stats': '/api/stats'
             },

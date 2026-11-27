@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "Manajemen Web XBACnet",
-    "description": "Antarmuka manajemen web XBACnet untuk objek BACnet"
+    "title": "Manajemen Web xBACnet",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "Masuk",
@@ -9,8 +9,7 @@
     "username": "Nama pengguna",
     "password": "Kata sandi",
     "loginSuccess": "Login berhasil",
-    "loginFailed": "Login gagal",
-    "defaultCredentials": "Kredensial default: administrator / !BACnetPro1"
+    "loginFailed": "Login gagal"
   },
   "navigation": {
     "dashboard": "Dasbor",
@@ -73,7 +72,7 @@
     "success": "Berhasil"
   },
   "dashboard": {
-    "welcome": "Selamat datang di Manajemen Web XBACnet",
+    "welcome": "Selamat datang di Manajemen Web xBACnet",
     "overview": "Ikhtisar Sistem",
     "totalDevices": "Total Perangkat",
     "activeDevices": "Perangkat Aktif",

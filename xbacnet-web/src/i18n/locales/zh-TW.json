@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "XBACnet 網路管理",
-    "description": "XBACnet BACnet 物件網路管理介面"
+    "title": "xBACnet 網路管理",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "登入",
@@ -9,11 +9,10 @@
     "username": "使用者名稱",
     "password": "密碼",
     "loginSuccess": "登入成功",
-    "loginFailed": "登入失敗",
-    "defaultCredentials": "預設憑證：administrator / !BACnetPro1"
+    "loginFailed": "登入失敗"
   },
   "navigation": {
-    "dashboard": "儀表板",
+    "dashboard": "總覽",
     "analogObjects": "類比物件",
     "analogInputs": "類比輸入",
     "analogOutputs": "類比輸出",
@@ -78,7 +77,7 @@
     "success": "成功"
   },
   "dashboard": {
-    "welcome": "歡迎使用 XBACnet 網路管理",
+    "welcome": "歡迎使用 xBACnet 網路管理",
     "overview": "系統概覽",
     "totalDevices": "裝置總數",
     "activeDevices": "活動裝置",
@@ -86,7 +85,7 @@
     "alarmCount": "警報數量",
     "recentActivity": "最近活動",
     "systemStatus": "系統狀態",
-    "title": "XBACnet 儀表板",
+    "title": "xBACnet 總覽",
     "subtitle": "系統概覽與統計",
     "objectDistribution": "物件分布",
     "totalObjects": "物件總數",
@@ -96,10 +95,21 @@
     "activityUser": "使用者",
     "refreshed": "活動已重新整理",
     "statsLoadFailed": "載入統計失敗",
+    "activityLoadFailed": "載入活動失敗",
     "active": "活動",
     "inactive": "非活動",
     "fault": "故障",
-    "maintenance": "維護"
+    "maintenance": "維護",
+    "typeCreate": "建立",
+    "typeUpdate": "更新",
+    "typeDelete": "刪除",
+    "typeLogin": "登入",
+    "typeLogout": "登出",
+    "activityCreated": "建立了{type}物件：{name}",
+    "activityUpdated": "更新了{type}物件：{name}",
+    "activityDeleted": "刪除了{type}物件：{name}",
+    "activityLogin": "使用者登入",
+    "activityLogout": "使用者登出"
   },
   "table": {
     "noData": "暫無資料",
@@ -137,6 +147,7 @@
     "polarity": "極性",
     "numberOfStates": "狀態數量",
     "stateText": "狀態文字",
+    "stateTextPlaceholder": "關閉;開啟;自動",
     "relinquishDefault": "預設釋放值",
     "confirmDeleteNamed": "確定要刪除「{name}」嗎？",
     "confirmDeleteTitle": "確認刪除",
@@ -166,6 +177,21 @@
     "edit": "編輯使用者",
     "delete": "刪除使用者",
     "confirmDelete": "確定要刪除此使用者嗎？",
+    "confirmDeleteNamed": "確定要刪除使用者「{name}」嗎？",
+    "confirmDeleteTitle": "確認刪除",
+    "enterUsername": "請輸入使用者名稱",
+    "enterDisplayName": "請輸入顯示名稱",
+    "enterEmail": "請輸入電子郵件",
+    "enterPassword": "請輸入密碼",
+    "keepPassword": "留空則保持目前密碼",
+    "usernameRequired": "請輸入使用者名稱",
+    "usernameLength": "使用者名稱長度必須在 3 到 128 個字元之間",
+    "displayNameRequired": "請輸入顯示名稱",
+    "displayNameLength": "顯示名稱長度必須在 1 到 128 個字元之間",
+    "emailRequired": "請輸入電子郵件",
+    "emailInvalid": "請輸入有效的電子郵件地址",
+    "passwordRequired": "請輸入密碼",
+    "passwordLength": "密碼長度必須在 6 到 128 個字元之間",
     "noData": "未找到使用者",
     "loading": "載入使用者中...",
     "search": "搜尋使用者...",

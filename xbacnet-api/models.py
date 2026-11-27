@@ -193,9 +193,147 @@ USER_LOGOUT_SCHEMA = {
     "type": "object",
     "properties": {
         "user_id": {"type": "integer", "minimum": 1},
-        "name": {"type": "string", "minLength": 1, "maxLength": 128}
+        "name": {"type": "string", "minLength": 1, "maxLength": 128},
+        "token": {"type": "string", "minLength": 1, "maxLength": 128},
+        "uuid": {"type": "string", "minLength": 1, "maxLength": 36}
     }
 }
+
+OBJECT_STATUS_TABLES = (
+    'tbl_analog_input_objects',
+    'tbl_analog_output_objects',
+    'tbl_analog_value_objects',
+    'tbl_binary_input_objects',
+    'tbl_binary_output_objects',
+    'tbl_binary_value_objects',
+    'tbl_multi_state_input_objects',
+    'tbl_multi_state_output_objects',
+    'tbl_multi_state_value_objects',
+)
+
+ACTIVITY_LABELS = {
+    'analog_input': 'analog input',
+    'analog_output': 'analog output',
+    'analog_value': 'analog value',
+    'binary_input': 'binary input',
+    'binary_output': 'binary output',
+    'binary_value': 'binary value',
+    'multi_state_input': 'multi-state input',
+    'multi_state_output': 'multi-state output',
+    'multi_state_value': 'multi-state value',
+    'user': 'user',
+}
+
+
+def summarize_object_status(cursor) -> Dict[str, int]:
+    """
+    Count BACnet objects by operating status.
+
+    Active objects are in service with a normal event state. Out-of-service
+    objects are inactive. In-service faults and every other event state are
+    reported separately so the four buckets add up to the object total.
+    """
+    totals = {'active': 0, 'inactive': 0, 'fault': 0, 'maintenance': 0}
+    for table in OBJECT_STATUS_TABLES:
+        cursor.execute(
+            f"SELECT "
+            f"COALESCE(SUM(CASE WHEN out_of_service = 0 AND event_state = 'normal' THEN 1 ELSE 0 END), 0) AS active, "
+            f"COALESCE(SUM(CASE WHEN out_of_service <> 0 THEN 1 ELSE 0 END), 0) AS inactive, "
+            f"COALESCE(SUM(CASE WHEN out_of_service = 0 AND event_state = 'fault' THEN 1 ELSE 0 END), 0) AS fault, "
+            f"COALESCE(SUM(CASE WHEN out_of_service = 0 AND event_state NOT IN ('normal', 'fault') THEN 1 ELSE 0 END), 0) AS maintenance "
+            f"FROM {table}"
+        )
+        row = cursor.fetchone() or {}
+        for key in totals:
+            totals[key] += int(row.get(key) or 0)
+    return totals
+
+
+class ActivityLog:
+    """Persist and read rows in tbl_logs."""
+
+    def write(self, user_id: int, activity_type: str, object_type: str = '', object_name: str = '') -> None:
+        """
+        Record one activity. Failures are logged and ignored so a missing
+        log table cannot break the request that triggered it.
+        """
+        if not user_id:
+            return
+        activity = f"{activity_type}|{object_type or ''}|{object_name or ''}"[:256]
+        connection = None
+        cursor = None
+        try:
+            connection = mysql.connector.connect(**DATABASE_CONFIG)
+            cursor = connection.cursor()
+            cursor.execute(
+                "INSERT INTO tbl_logs (user_id, utc_date_time, activity) VALUES (%s, %s, %s)",
+                (user_id, datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S'), activity)
+            )
+            connection.commit()
+        except Error as e:
+            logger.error(f"Error writing activity log: {e}")
+            if connection:
+                connection.rollback()
+        finally:
+            if cursor:
+                cursor.close()
+            if connection and connection.is_connected():
+                connection.close()
+
+    def recent(self, limit: int = 20) -> List[Dict]:
+        """Return the newest activity rows, newest first."""
+        connection = None
+        cursor = None
+        try:
+            connection = mysql.connector.connect(**DATABASE_CONFIG)
+            cursor = connection.cursor(dictionary=True)
+            cursor.execute(
+                "SELECT l.utc_date_time, l.activity, u.name AS user_name, u.display_name "
+                "FROM tbl_logs l "
+                "LEFT JOIN tbl_users u ON u.id = l.user_id "
+                "ORDER BY l.id DESC LIMIT %s",
+                (limit,)
+            )
+            rows = []
+            for row in cursor.fetchall():
+                activity_type, object_type, object_name = _parse_activity(row.get('activity') or '')
+                when = row.get('utc_date_time')
+                rows.append({
+                    'time': when.isoformat() if isinstance(when, datetime) else when,
+                    'type': activity_type,
+                    'object_type': object_type,
+                    'object_name': object_name,
+                    'description': _activity_description(activity_type, object_type, object_name),
+                    'user': row.get('display_name') or row.get('user_name') or ''
+                })
+            return rows
+        finally:
+            if cursor:
+                cursor.close()
+            if connection and connection.is_connected():
+                connection.close()
+
+
+def _parse_activity(activity: str):
+    activity_type, _, rest = activity.partition('|')
+    object_type, _, object_name = rest.partition('|')
+    return activity_type or 'INFO', object_type, object_name
+
+
+def _activity_description(activity_type: str, object_type: str, object_name: str) -> str:
+    if activity_type == 'LOGIN':
+        return 'User logged in'
+    if activity_type == 'LOGOUT':
+        return 'User logged out'
+    label = ACTIVITY_LABELS.get(object_type, object_type.replace('_', ' ') if object_type else 'object')
+    verb = {
+        'CREATE': 'Created',
+        'UPDATE': 'Updated',
+        'DELETE': 'Deleted',
+    }.get(activity_type, activity_type.title() or 'Updated')
+    if object_name:
+        return f"{verb} {label} object: {object_name}"
+    return f"{verb} {label} object"
 
 class BaseModel:
     """
@@ -752,6 +890,67 @@ class UserModel:
             if connection and connection.is_connected():
                 connection.close()
 
+    def get_by_uuid(self, user_uuid: str) -> Optional[Dict]:
+        """
+        Get user by UUID.
+
+        Args:
+            user_uuid (str): User UUID
+
+        Returns:
+            dict or None: User data if found (without password and salt)
+        """
+        connection = None
+        cursor = None
+        try:
+            connection = self._get_connection()
+            cursor = connection.cursor(dictionary=True)
+            query = f"SELECT id, name, uuid, display_name, email, is_admin FROM {self.table_name} WHERE uuid = %s"
+            cursor.execute(query, (user_uuid,))
+            return cursor.fetchone()
+        except Error as e:
+            logger.error(f"Error in get_by_uuid: {e}")
+            raise
+        finally:
+            if cursor:
+                cursor.close()
+            if connection and connection.is_connected():
+                connection.close()
+
+    def get_user_by_token(self, token: str) -> Optional[Dict]:
+        """
+        Resolve a non-expired session token to its user.
+
+        Args:
+            token (str): Bearer token issued by create_session
+
+        Returns:
+            dict or None: User data if the session is still valid
+        """
+        if not token:
+            return None
+        connection = None
+        cursor = None
+        try:
+            connection = self._get_connection()
+            cursor = connection.cursor(dictionary=True)
+            query = (
+                "SELECT u.id, u.name, u.uuid, u.display_name, u.email, u.is_admin "
+                "FROM tbl_sessions s "
+                "JOIN tbl_users u ON u.uuid = s.user_uuid "
+                "WHERE s.token = %s AND s.utc_expires > UTC_TIMESTAMP()"
+            )
+            cursor.execute(query, (token,))
+            return cursor.fetchone()
+        except Error as e:
+            logger.error(f"Error in get_user_by_token: {e}")
+            raise
+        finally:
+            if cursor:
+                cursor.close()
+            if connection and connection.is_connected():
+                connection.close()
+
     def create(self, data: Dict) -> int:
         """
         Create new user.
@@ -990,38 +1189,40 @@ class UserModel:
             if connection and connection.is_connected():
                 connection.close()
 
-    def logout(self, user_id: int = None, name: str = None) -> bool:
+    def logout(self, user_id: int = None, name: str = None, token: str = None, uuid: str = None) -> bool:
         """
-        Logout user by ID or name.
+        Logout a user and revoke that user's sessions.
+
+        A login token or user UUID is accepted in addition to user id and name.
+        When several identifiers are present, the token is used first.
 
         Args:
             user_id (int, optional): User ID
             name (str, optional): Username
+            token (str, optional): Session token returned by login
+            uuid (str, optional): User UUID
 
         Returns:
             bool: True if logout successful
         """
         try:
-            # For now, logout is just a validation that the user exists
-            # In a real implementation, you might want to:
-            # - Invalidate JWT tokens
-            # - Clear session data
-            # - Log the logout event
-
-            if user_id:
+            user = None
+            if token:
+                user = self.get_user_by_token(token)
+            elif uuid:
+                user = self.get_by_uuid(uuid)
+            elif user_id:
                 user = self.get_by_id(user_id)
-                if user:
-                    self.revoke_sessions(user['uuid'])
-                    logger.info(f"User {user['name']} (ID: {user_id}) logged out")
-                    return True
             elif name:
                 user = self.get_by_name(name)
-                if user:
-                    self.revoke_sessions(user['uuid'])
-                    logger.info(f"User {name} (ID: {user['id']}) logged out")
-                    return True
 
-            return False
+            if not user:
+                return False
+
+            ActivityLog().write(user['id'], 'LOGOUT', 'user', user['name'])
+            self.revoke_sessions(user['uuid'])
+            logger.info(f"User {user['name']} (ID: {user['id']}) logged out")
+            return True
         except Exception as e:
             logger.error(f"Error in logout: {e}")
             return False
