@@ -10,7 +10,7 @@ import { availableLanguages } from '@/i18n'
 
 export const useLanguageStore = defineStore('language', () => {
   // State
-  const currentLanguage = ref(localStorage.getItem('language') || 'en')
+  const currentLanguage = ref(localStorage.getItem('language') || 'zh-CN')
   
   // Actions
   function setLanguage(locale) {
@@ -28,7 +28,7 @@ export const useLanguageStore = defineStore('language', () => {
   
   // Initialize language from localStorage
   function initLanguage() {
-    const savedLanguage = localStorage.getItem('language') || 'en'
+    const savedLanguage = localStorage.getItem('language') || 'zh-CN'
     setLanguage(savedLanguage)
   }
   

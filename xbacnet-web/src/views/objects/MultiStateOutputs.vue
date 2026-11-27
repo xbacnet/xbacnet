@@ -30,9 +30,9 @@
         <el-table-column prop="id" label="ID" width="80" />
         <el-table-column prop="object_identifier" :label="$t('objects.objectIdentifier')" width="120" />
         <el-table-column prop="object_name" :label="$t('objects.objectName')" min-width="150" />
-        <el-table-column prop="present_value" :label="$t('objects.presentValue')" width="120">
+        <el-table-column prop="present_value" :label="$t('objects.presentValue')" width="180">
           <template #default="{ row }">
-            <span class="value-display">{{ row.present_value }}</span>
+            <span class="value-display">{{ formatPresentValue(row) }}</span>
           </template>
         </el-table-column>
         <el-table-column prop="description" :label="$t('objects.description')" min-width="160" show-overflow-tooltip />
@@ -145,7 +145,7 @@
         </el-form-item>
 
         <el-form-item :label="$t('objects.stateText')">
-          <el-input v-model="formData.state_text" placeholder="Off;On;Auto" />
+          <el-input v-model="formData.state_text" :placeholder="$t('objects.stateTextPlaceholder')" />
         </el-form-item>
 
         <el-form-item :label="$t('objects.relinquishDefault')" prop="relinquish_default">
@@ -363,6 +363,18 @@ function handleSizeChange(newSize) {
 function handleCurrentChange(newPage) {
   currentPage.value = newPage
   loadData()
+}
+
+function formatPresentValue(row) {
+  const raw = row.state_text
+  const texts = Array.isArray(raw)
+    ? raw
+    : (typeof raw === 'string' ? raw.split(';').map(item => item.trim()).filter(Boolean) : [])
+  const index = Number(row.present_value) - 1
+  if (Number.isInteger(index) && index >= 0 && index < texts.length && texts[index]) {
+    return `${texts[index]} (${row.present_value})`
+  }
+  return row.present_value
 }
 
 function eventStateLabel(state) {

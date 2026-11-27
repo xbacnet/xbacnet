@@ -40,9 +40,11 @@ api.interceptors.response.use(
   (error) => {
     // Handle common errors
     if (error.response?.status === 401) {
-      // Unauthorized - redirect to login
       localStorage.removeItem('token')
-      window.location.href = '/login'
+      localStorage.removeItem('user')
+      if (!window.location.pathname.startsWith('/login')) {
+        window.location.href = '/login'
+      }
     } else if (error.response?.status >= 500) {
       ElMessage.error(i18n.global.t('messages.serverError'))
     } else if (error.response?.data?.error) {
@@ -101,6 +103,11 @@ class ApiService {
   
   async logout(logoutData) {
     const response = await api.post('/logout', logoutData)
+    return response.data
+  }
+
+  async getLogs(params = {}) {
+    const response = await api.get('/logs', { params })
     return response.data
   }
   

@@ -160,3 +160,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# API runtime (gunicorn access/error logs and pid)
+logs/
+*.pid
+*.pid.lock

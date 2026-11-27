@@ -51,7 +51,7 @@ const sidebarWidth = computed(() => {
   background-color: var(--sidebar-bg);
   transition: width 0.3s;
   overflow: hidden;
-  box-shadow: 2px 0 6px rgba(0, 21, 41, 0.35);
+  border-right: 1px solid var(--border-color);
 }
 
 .header {
@@ -60,7 +60,6 @@ const sidebarWidth = computed(() => {
   padding: 0;
   height: 60px;
   line-height: 60px;
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
 }
 
 .main-content {

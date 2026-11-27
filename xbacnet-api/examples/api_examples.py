@@ -138,7 +138,7 @@ def user_login():
     """User login."""
     data = {
         "name": "administrator",
-        "password": "!BACnetPro1"
+        "password": "!xBACnet1"
     }
 
     response = requests.post(

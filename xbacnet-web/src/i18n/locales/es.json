@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "Gestión Web XBACnet",
-    "description": "Interfaz de gestión web XBACnet para objetos BACnet"
+    "title": "Gestión Web xBACnet",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -9,8 +9,7 @@
     "username": "Nombre de usuario",
     "password": "Contraseña",
     "loginSuccess": "Inicio de sesión exitoso",
-    "loginFailed": "Error en el inicio de sesión",
-    "defaultCredentials": "Credenciales por defecto: administrator / !BACnetPro1"
+    "loginFailed": "Error en el inicio de sesión"
   },
   "navigation": {
     "dashboard": "Panel de control",
@@ -73,7 +72,7 @@
     "success": "Éxito"
   },
   "dashboard": {
-    "welcome": "Bienvenido a la gestión web XBACnet",
+    "welcome": "Bienvenido a la gestión web xBACnet",
     "overview": "Resumen del sistema",
     "totalDevices": "Dispositivos totales",
     "activeDevices": "Dispositivos activos",

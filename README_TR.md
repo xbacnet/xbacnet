@@ -101,7 +101,7 @@ xBACnet artık BACnet nesnelerinin kolay yapılandırması ve izlenmesi için mo
 
 #### Kullanıcı Kimlik Doğrulama
 - Rol tabanlı erişim kontrolü ile güvenli giriş sistemi
-- Varsayılan kimlik bilgileri: `administrator` / `!BACnetPro1`
+- Varsayılan kimlik bilgileri: `administrator` / `!xBACnet1`
 
 ![Giriş Sayfası](images/login.png)
 
@@ -167,7 +167,7 @@ Tüm BACnet nesne türleri için tam CRUD işlemleri:
 
 3. **Arayüze Erişim**
    - Tarayıcıyı `http://localhost:3000` adresinde aç
-   - Şununla giriş yap: `administrator` / `!BACnetPro1`
+   - Şununla giriş yap: `administrator` / `!xBACnet1`
 
 ### Teknoloji Yığını
 - **Frontend**: Vue 3 + Element Plus + ECharts

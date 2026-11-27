@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "การจัดการเว็บ XBACnet",
-    "description": "อินเทอร์เฟซการจัดการเว็บ XBACnet สำหรับวัตถุ BACnet"
+    "title": "การจัดการเว็บ xBACnet",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "เข้าสู่ระบบ",
@@ -9,8 +9,7 @@
     "username": "ชื่อผู้ใช้",
     "password": "รหัสผ่าน",
     "loginSuccess": "เข้าสู่ระบบสำเร็จ",
-    "loginFailed": "เข้าสู่ระบบล้มเหลว",
-    "defaultCredentials": "ข้อมูลประจำตัวเริ่มต้น: administrator / !BACnetPro1"
+    "loginFailed": "เข้าสู่ระบบล้มเหลว"
   },
   "navigation": {
     "dashboard": "แดชบอร์ด",
@@ -73,7 +72,7 @@
     "success": "สำเร็จ"
   },
   "dashboard": {
-    "welcome": "ยินดีต้อนรับสู่การจัดการเว็บ XBACnet",
+    "welcome": "ยินดีต้อนรับสู่การจัดการเว็บ xBACnet",
     "overview": "ภาพรวมระบบ",
     "totalDevices": "อุปกรณ์ทั้งหมด",
     "activeDevices": "อุปกรณ์ที่ใช้งาน",

@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "إدارة الويب XBACnet",
-    "description": "واجهة إدارة الويب XBACnet لكائنات BACnet"
+    "title": "إدارة الويب xBACnet",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -9,8 +9,7 @@
     "username": "اسم المستخدم",
     "password": "كلمة المرور",
     "loginSuccess": "تم تسجيل الدخول بنجاح",
-    "loginFailed": "فشل تسجيل الدخول",
-    "defaultCredentials": "بيانات الاعتماد الافتراضية: administrator / !BACnetPro1"
+    "loginFailed": "فشل تسجيل الدخول"
   },
   "navigation": {
     "dashboard": "لوحة التحكم",
@@ -73,7 +72,7 @@
     "success": "نجح"
   },
   "dashboard": {
-    "welcome": "مرحباً بك في إدارة الويب XBACnet",
+    "welcome": "مرحباً بك في إدارة الويب xBACnet",
     "overview": "نظرة عامة على النظام",
     "totalDevices": "إجمالي الأجهزة",
     "activeDevices": "الأجهزة النشطة",

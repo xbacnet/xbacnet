@@ -67,7 +67,7 @@
               </el-button>
             </div>
           </template>
-          <el-table :data="recentActivity" style="width: 100%">
+          <el-table :data="recentActivity" style="width: 100%" :empty-text="$t('table.noData')">
             <el-table-column prop="time" :label="$t('dashboard.time')" width="180">
               <template #default="{ row }">
                 {{ formatTime(row.time) }}
@@ -76,11 +76,15 @@
             <el-table-column prop="type" :label="$t('dashboard.activityType')" width="120">
               <template #default="{ row }">
                 <el-tag :type="getActivityTagType(row.type)">
-                  {{ row.type }}
+                  {{ activityTypeLabel(row.type) }}
                 </el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="description" :label="$t('objects.description')" min-width="160" show-overflow-tooltip />
+            <el-table-column :label="$t('objects.description')" min-width="160" show-overflow-tooltip>
+              <template #default="{ row }">
+                {{ activityDescription(row) }}
+              </template>
+            </el-table-column>
             <el-table-column prop="user" :label="$t('dashboard.activityUser')" width="120" />
           </el-table>
         </el-card>
@@ -151,11 +155,13 @@ const objectDistributionChart = computed(() => {
       trigger: 'item',
       formatter: '{b}: {c} ({d}%)'
     },
+    color: ['#c8922a', '#8b939c', '#7d9a6a', '#b85c4a', '#6e8b9a', '#a89070', '#5f6b66', '#d7c4a3', '#4e5964', '#c5c9ce'],
     legend: {
       type: 'scroll',
       orient: 'horizontal',
       bottom: 0,
-      left: 'center'
+      left: 'center',
+      textStyle: { color: '#9aa1a9' }
     },
     series: [
       {
@@ -200,18 +206,27 @@ const systemStatusChart = computed(() => {
         t('dashboard.inactive'),
         t('dashboard.fault'),
         t('dashboard.maintenance')
-      ]
+      ],
+      axisLabel: { color: '#9aa1a9' },
+      axisLine: { lineStyle: { color: '#3e444c' } }
     },
     yAxis: {
-      type: 'value'
+      type: 'value',
+      axisLabel: { color: '#9aa1a9' },
+      splitLine: { lineStyle: { color: '#343a40' } }
     },
     series: [
       {
         name: t('dashboard.totalObjects'),
         type: 'bar',
-        data: [120, 30, 5, 10],
+        data: [
+          Number(systemStats.value.status_counts?.active || 0),
+          Number(systemStats.value.status_counts?.inactive || 0),
+          Number(systemStats.value.status_counts?.fault || 0),
+          Number(systemStats.value.status_counts?.maintenance || 0)
+        ],
         itemStyle: {
-          color: '#409eff'
+          color: '#c8922a'
         }
       }
     ]
@@ -231,14 +246,14 @@ async function loadStats() {
         label: t('dashboard.totalObjects'),
         value: Object.values(response.object_counts || {}).reduce((a, b) => a + b, 0),
         icon: 'Grid',
-        color: '#409eff'
+        color: '#c8922a'
       },
       {
         key: 'users',
         label: t('dashboard.users'),
         value: response.object_counts?.user || 0,
         icon: 'User',
-        color: '#67c23a'
+        color: '#8b939c'
       },
       {
         key: 'analog_objects',
@@ -247,7 +262,7 @@ async function loadStats() {
                (response.object_counts?.analog_output || 0) + 
                (response.object_counts?.analog_value || 0),
         icon: 'TrendCharts',
-        color: '#e6a23c'
+        color: '#a89070'
       },
       {
         key: 'binary_objects',
@@ -256,7 +271,7 @@ async function loadStats() {
                (response.object_counts?.binary_output || 0) + 
                (response.object_counts?.binary_value || 0),
         icon: 'Switch',
-        color: '#f56c6c'
+        color: '#b85c4a'
       }
     ]
   } catch (error) {
@@ -265,39 +280,51 @@ async function loadStats() {
   }
 }
 
-function loadRecentActivity() {
-  // Mock data for now - in real implementation, you would fetch from API
-  recentActivity.value = [
-    {
-      time: new Date(),
-      type: 'CREATE',
-      description: 'Created new analog input object: Temperature_Sensor_1',
-      user: 'admin'
-    },
-    {
-      time: new Date(Date.now() - 300000),
-      type: 'UPDATE',
-      description: 'Updated binary output object: Light_Control_1',
-      user: 'operator'
-    },
-    {
-      time: new Date(Date.now() - 600000),
-      type: 'LOGIN',
-      description: 'User logged in',
-      user: 'operator'
-    },
-    {
-      time: new Date(Date.now() - 900000),
-      type: 'DELETE',
-      description: 'Deleted multi-state input object: HVAC_Mode_1',
-      user: 'admin'
-    }
-  ]
+async function loadRecentActivity() {
+  try {
+    const response = await apiService.getLogs({ limit: 20 })
+    recentActivity.value = response.data || []
+    return true
+  } catch (error) {
+    console.error('Failed to load activity:', error)
+    recentActivity.value = []
+    return false
+  }
 }
 
-function refreshActivity() {
-  loadRecentActivity()
-  ElMessage.success(t('dashboard.refreshed'))
+async function refreshActivity() {
+  const loaded = await loadRecentActivity()
+  if (loaded) {
+    ElMessage.success(t('dashboard.refreshed'))
+  }
+}
+
+function activityTypeLabel(type) {
+  const keyMap = {
+    CREATE: 'dashboard.typeCreate',
+    UPDATE: 'dashboard.typeUpdate',
+    DELETE: 'dashboard.typeDelete',
+    LOGIN: 'dashboard.typeLogin',
+    LOGOUT: 'dashboard.typeLogout'
+  }
+  return keyMap[type] ? t(keyMap[type]) : type
+}
+
+function activityDescription(row) {
+  const descriptionKey = {
+    CREATE: 'dashboard.activityCreated',
+    UPDATE: 'dashboard.activityUpdated',
+    DELETE: 'dashboard.activityDeleted',
+    LOGIN: 'dashboard.activityLogin',
+    LOGOUT: 'dashboard.activityLogout'
+  }[row.type]
+  if (!descriptionKey) {
+    return row.description || ''
+  }
+  const typeLabel = objectTypeLabels[row.object_type]
+    ? t(objectTypeLabels[row.object_type])
+    : (row.object_type || '')
+  return t(descriptionKey, { type: typeLabel, name: row.object_name || '' })
 }
 
 function formatTime(time) {

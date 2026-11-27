@@ -101,7 +101,7 @@ xBACnet hiện bao gồm giao diện quản lý web hiện đại để dễ dà
 
 #### Xác thực Người dùng
 - Hệ thống đăng nhập bảo mật với kiểm soát truy cập dựa trên vai trò
-- Thông tin đăng nhập mặc định: `administrator` / `!BACnetPro1`
+- Thông tin đăng nhập mặc định: `administrator` / `!xBACnet1`
 
 ![Trang Đăng nhập](images/login.png)
 
@@ -167,7 +167,7 @@ Thao tác CRUD đầy đủ cho tất cả các loại đối tượng BACnet:
 
 3. **Truy cập Giao diện**
    - Mở trình duyệt tại `http://localhost:3000`
-   - Đăng nhập với: `administrator` / `!BACnetPro1`
+   - Đăng nhập với: `administrator` / `!xBACnet1`
 
 ### Stack Công nghệ
 - **Frontend**: Vue 3 + Element Plus + ECharts

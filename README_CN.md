@@ -101,17 +101,17 @@ xBACnet现在包含一个现代化的基于Web的管理界面，用于轻松配�
 
 #### 用户认证
 - 安全的登录系统，支持基于角色的访问控制
-- 默认凭据：`administrator` / `!BACnetPro1`
+- 默认凭据：`administrator` / `!xBACnet1`
 
 ![登录页面](images/login.png)
 
-#### 仪表板
+#### 总览
 - 系统概览和实时统计信息
 - 显示对象分布情况的交互式图表
 - 系统状态监控
 - 最近活动日志
 
-![仪表板](images/dashboard.png)
+![总览](images/dashboard.png)
 
 #### BACnet对象管理
 支持所有BACnet对象类型的完整CRUD操作：
@@ -167,7 +167,7 @@ xBACnet现在包含一个现代化的基于Web的管理界面，用于轻松配�
 
 3. **访问界面**
    - 打开浏览器访问 `http://localhost:3000`
-   - 使用 `administrator` / `!BACnetPro1` 登录
+   - 使用 `administrator` / `!xBACnet1` 登录
 
 ### 技术栈
 - **前端**：Vue 3 + Element Plus + ECharts

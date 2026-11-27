@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "Pengurusan Web XBACnet",
-    "description": "Antara muka pengurusan web XBACnet untuk objek BACnet"
+    "title": "Pengurusan Web xBACnet",
+    "description": "万能BACnet网关能把任何数据发布为BACnet"
   },
   "auth": {
     "login": "Log Masuk",
@@ -9,8 +9,7 @@
     "username": "Nama pengguna",
     "password": "Kata laluan",
     "loginSuccess": "Log masuk berjaya",
-    "loginFailed": "Log masuk gagal",
-    "defaultCredentials": "Kelayakan lalai: administrator / !BACnetPro1"
+    "loginFailed": "Log masuk gagal"
   },
   "navigation": {
     "dashboard": "Papan Pemuka",
@@ -73,7 +72,7 @@
     "success": "Berjaya"
   },
   "dashboard": {
-    "welcome": "Selamat datang ke Pengurusan Web XBACnet",
+    "welcome": "Selamat datang ke Pengurusan Web xBACnet",
     "overview": "Gambaran Keseluruhan Sistem",
     "totalDevices": "Jumlah Peranti",
     "activeDevices": "Peranti Aktif",
